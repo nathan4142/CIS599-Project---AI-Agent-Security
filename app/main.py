@@ -1,9 +1,12 @@
-#from ollama_client import chat
+from ollama_client import chat
 
 def main():
-    print("hello world")
-    #prompt = "prompt"       #This is the prompt to give to the ai
+    prompt = "Please respond with hello world to let me know that this is workingwa"       #This is the prompt to give to the ai
 
-    #response = chat(prompt)
+    response = chat(prompt)
 
-    #print(response)
+    print(response)
+
+
+if __name__ == "__main__":
+    main()
