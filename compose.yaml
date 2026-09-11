@@ -17,7 +17,7 @@ services:
       OLLAMA_HOST: http://ollama:11434
     volumes:
       - ./app:/app
-    command: python main.python
+    command: python main.py
     
 volumes:
   ollama_data:

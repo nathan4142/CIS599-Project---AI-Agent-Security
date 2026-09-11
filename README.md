@@ -1,5 +1,22 @@
 # CIS599-Project - Securing AI Agents Against Tool & Privilege Abuse Proposal
 
+# To run
+Install docker desktop and wsl.
+
+open docker desktop
+
+in powershell, navigate to the repo folder
+run `docker compuse up -d ollama` if you havent made a container yet
+run `docker compose start` if you already have a container
+
+download llama 3.2 with `docker exec -it ollama ollama pull llama3.2`
+rebuild the python container with `docker compose build agent`
+
+run the LangGraph agent with `docker compose run --rm agent`
+
+
+## To stop the agent
+run `docker compose stop`
 ## Goals
 
 This project, proposed by George’s ChatGPT instance, seeks to answer the question “How can we detect when an AI agent's sequence of actions is becoming malicious, even though each individual action appears legitimate?”. The project would involve designing and testing a security monitor to detect and project when an AI Agent’s behavioral trajectory becomes suspicious. It would also involve hardening the AI agent against abuse. The goal would be to create a tool that would be able to detect when an AI agent is being abused.

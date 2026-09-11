@@ -1,11 +1,12 @@
-from ollama_client import chat
+from agent import agent
 
 def main():
-    prompt = "Please respond with hello world to let me know that this is workingwa"       #This is the prompt to give to the ai
+    result = agent.invoke({
+        "prompt": "Say hello world to let me know you are working",
+        "response": ""
+    })
 
-    response = chat(prompt)
-
-    print(response)
+    print(result["response"])
 
 
 if __name__ == "__main__":
