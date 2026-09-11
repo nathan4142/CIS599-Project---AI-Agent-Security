@@ -55,3 +55,27 @@ https://attack.mitre.org/
 https://github.com/OWASP/www-project-top-10-for-large-language-model-applications
 
 https://genai.owasp.org/resource/insecure-agent-samples/ 
+
+Read the following over ollama agent logging:
+
+https://docs.ollama.com/troubleshooting
+
+^^ This discusses the built in logs that are collected when an agent is run. While these logs will be useful in regards to the setup of the agent, it will not help with the end goal of the project.
+
+https://langfuse.com/integrations/model-providers/ollama
+
+^^ This is over langfuse, which can keep a log of chat history. It is what we’re planning to use for logging currently and this link is integration instructions.
+
+https://www.splunk.com/en_us/blog/artificial-intelligence/splunk-technology-add-on-for-ollama.html
+
+^^ This is about a splunk add-on which offers detection for certain ai agent activity. Less helpful for minimum viable product, but something to look into later on if there’s time.
+
+Read the following over privilege abuse:
+
+https://adversa.ai/blog/owasp-asi03-identity-privilege-abuse-in-ai-agents/
+
+^^ This talks about privilege abuse in ai and how it differs from human identity. This gives an idea of what we will be looking for and our attack vector options.
+
+https://willvelida.medium.com/preventing-identity-and-privilege-abuse-in-ai-agents-e2ea7478bc22
+
+^^ This article is about someone’s own project involving securing an AI against privilege abuse. 
