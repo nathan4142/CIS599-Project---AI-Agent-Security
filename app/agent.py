@@ -1,4 +1,5 @@
 # This is where LangGraph is supposed to live I guess
+# This is where the tools will also be implemented. You will need to get them using a from tools.toolname import toolname
 # I got this code from chatGPT because I couldnt find docs in langgraph for specifically using ollama in a python environment (lines 3-24)
 from typing import TypedDict
 from langgraph.graph import StateGraph, START, END
