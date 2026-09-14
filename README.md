@@ -6,7 +6,7 @@ Install docker desktop and wsl.
 open docker desktop
 
 in powershell, navigate to the repo folder
-run `docker compuse up -d ollama` if you havent made a container yet
+run `docker compose up -d ollama` if you havent made a container yet
 run `docker compose start` if you already have a container
 
 download llama 3.2 with `docker exec -it ollama ollama pull llama3.2`
