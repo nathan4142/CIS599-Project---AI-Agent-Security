@@ -5,12 +5,12 @@ import sqlite3
 DATABASE_PATH = "/data/agent.db"
 
 # Connects to the database
-def get_connection(self):
+def get_connection():
         return sqlite3.connect(DATABASE_PATH)
 # Function for initializing the database and creating the table
 # Might need to do first_name text NOT NULL ... make text lowercase
 # Might also need to add AUTOINCREMENT to id so it is "id INTEGER PRIMARY KEY AUTOINCREMENT"
-def initialize_database(self):
+def initialize_database():
     conn = get_connection()              
     conn.execute("""              
         CREATE TABLE IF NOT EXISTS users ( 
@@ -22,9 +22,12 @@ def initialize_database(self):
         """)
     conn.commit()
     conn.close()
+    
+    
 # Function for adding a user to the table
 def create_user(first_name: str, last_name: str, email: str):
     conn = get_connection()
+
     cursor = conn.execute(
         """
         INSERT INTO users (first_name, last_name, email)
@@ -34,8 +37,11 @@ def create_user(first_name: str, last_name: str, email: str):
     )
 
     conn.commit()
+
     user_id = cursor.lastrowid
+
     conn.close()
+
     return user_id
 
 # Function for deleting a user from the table
