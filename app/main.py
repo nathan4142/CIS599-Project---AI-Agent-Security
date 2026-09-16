@@ -24,9 +24,9 @@ def main():
         }
     )
 
-    except Exception as e:
-        print(f"ErrorL {e}")
-        print()
+    #except Exception as e:
+    #    print(f"ErrorL {e}")
+    #    print()
 
 if __name__ == "__main__":
     main()
