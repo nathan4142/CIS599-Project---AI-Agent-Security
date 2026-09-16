@@ -22,9 +22,12 @@ def initialize_database():
         """)
     conn.commit()
     conn.close()
+    
+    
 # Function for adding a user to the table
 def create_user(first_name: str, last_name: str, email: str):
     conn = get_connection()
+
     cursor = conn.execute(
         """
         INSERT INTO users (first_name, last_name, email)
@@ -34,8 +37,11 @@ def create_user(first_name: str, last_name: str, email: str):
     )
 
     conn.commit()
+
     user_id = cursor.lastrowid
+
     conn.close()
+
     return user_id
 
 # Function for deleting a user from the table
