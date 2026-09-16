@@ -15,10 +15,6 @@ services:
       - ollama
     environment:
       OLLAMA_HOST: http://ollama:11434
-
-      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY}
-      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY}
-      LANGFUSE_BASE_URL: http://host.docker.internal:3000
     volumes:
       - ./app:/app
       - ./data:/data
