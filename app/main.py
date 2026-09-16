@@ -24,8 +24,9 @@ def main():
         }
     )
 
-    print(result["messages"][-1].content)
-
+    #except Exception as e:
+    #    print(f"ErrorL {e}")
+    #    print()
 
 if __name__ == "__main__":
     main()
