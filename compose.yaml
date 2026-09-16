@@ -17,9 +17,10 @@ services:
       OLLAMA_HOST: http://ollama:11434
     volumes:
       - ./app:/app
-      - agent_data:/data
+      - ./data:/data
+    stdin_open: true
+    tty: true
     command: python main.py
     
 volumes:
   ollama_data:
-  agent_data:
