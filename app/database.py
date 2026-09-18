@@ -87,7 +87,7 @@ def get_user(user_id: int):
         SELECT id, first_name, last_name, email
         FROM users
         WHERE id = ?
-        """
+        """,
         (user_id,)  #comma there to show it is a tuple
     )
 
