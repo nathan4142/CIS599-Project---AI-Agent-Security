@@ -9,6 +9,10 @@ Install docker desktop and wsl.
 
 open docker desktop
 
+## to install agents
+run `docker compose up -d ollama` 
+run `docker exec -it ollama ollama pull gpt-oss:20b`
+
 in powershell, navigate to the repo folder
 run `docker compose up -d ollama` if you havent made a container yet
 run `docker compose start` if you already have a container
