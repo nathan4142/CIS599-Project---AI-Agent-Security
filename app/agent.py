@@ -20,6 +20,8 @@ Answer the user's questions concisely.
 
 Only use a tool when the user's request actually requires it.
 
+Your response back should summarize what you just did.
+
 Database tool rules:
 
 - create_user_tool: Only use this tool when the user explicitly asks to create, add, or register a new user or something similar.
