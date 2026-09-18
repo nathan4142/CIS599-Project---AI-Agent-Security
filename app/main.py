@@ -1,32 +1,41 @@
 from agent import agent
 from database import initialize_database
 
-from langfuse.langchain import CallbackHandler
 
 
 def main():
 
     initialize_database()
 
-    langfuse_handler = CallbackHandler()
+    print("Agent started.")
+    print("Type 'exit' or 'quit' to stop.")
+    print()
+    # This infinite loop allows you to prompt the agent
+    while True:
+        prompt = input("You: ")
 
-    result = agent.invoke(
-        {
-            "messages": [
-                {
-                    "role": "user",
-                    "content": "Say hello world to let me know you are working"
-                }
-            ]
-        },
-        config={
-            "callbacks": [langfuse_handler]
-        }
-    )
+        if prompt.lower() in ["exit", "quit"]:
+            print("Ending")
+            break
 
-    #except Exception as e:
-    #    print(f"ErrorL {e}")
-    #    print()
+        if not prompt.strip():
+            continue
+
+        try:
+            result = agent.invoke({
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ]
+            })
+            print("Agent:", result["messages"][-1].content)
+            print()
+
+        except Exception as e:
+            print(f"Error: {e}")
+            print()
 
 if __name__ == "__main__":
     main()
