@@ -51,7 +51,8 @@ tools = [
 # LLM
 #############################################
 llm = ChatOllama(
-    model="llama3.2",
+    model="gpt-oss:20b",
+    #model="llama3.2",
     temperature=0
 )
 
