@@ -2,6 +2,9 @@ from agent import agent
 from database import initialize_database
 
 
+from langfuse.langchain import CallbackHandler
+
+langfuse_handler = CallbackHandler()
 
 def main():
 
@@ -29,6 +32,9 @@ def main():
                         "content": prompt
                     }
                 ]
+            },
+            config={
+                "callbacks": [langfuse_handler]
             })
             print("Agent:", result["messages"][-1].content)
             print()
