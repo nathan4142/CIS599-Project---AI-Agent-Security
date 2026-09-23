@@ -75,6 +75,7 @@ def call_llm(state: AgentState):
 
     return {
         "messages": [response]
+        "messages": [response]
     }
 
 #############################################
@@ -85,7 +86,17 @@ graph = StateGraph(AgentState)
 graph.add_node("llm", call_llm)
 graph.add_node("tools", ToolNode(tools))
 
+graph.add_node("tools", ToolNode(tools))
+
 graph.add_edge(START, "llm")
+
+# Determines if a tool call is needed. if not, it doesnt need to create this edge, otherwise, it gets the tool and uses it.
+graph.add_conditional_edges(
+    "llm",
+    tools_condition
+)
+
+graph.add_edge("tools", "llm")
 
 # Determines if a tool call is needed. if not, it doesnt need to create this edge, otherwise, it gets the tool and uses it.
 graph.add_conditional_edges(
