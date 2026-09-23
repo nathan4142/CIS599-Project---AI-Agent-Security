@@ -14,6 +14,7 @@ run `docker compose up -d ollama`
 run `docker exec -it ollama ollama pull gpt-oss:20b`
 
 in powershell, navigate to the repo folder
+run `docker compose build agent`
 run `docker compose up -d ollama` if you havent made a container yet
 run `docker compose start` if you already have a container
 
@@ -23,6 +24,7 @@ run `docker compose start` if you already have a container
 ## navigate to http://localhost:3000 on browser for langfuse viewing
 
 download llama 3.2 with `docker exec -it ollama ollama pull llama3.2`
+
 rebuild the python container with `docker compose build agent`
 
 run the LangGraph agent with `docker compose run --rm agent`

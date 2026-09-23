@@ -12,6 +12,7 @@ def clean_database():
 
     # Reset the auto-increment counter for the users table
     conn.execute("DELETE FROM sqlite_sequence WHERE name='users'")
+    #conn.execute("DROP TABLE users")
     conn.commit()
     conn.close()
 
