@@ -5,8 +5,9 @@ from typing import TypedDict
 from langchain_ollama import ChatOllama
 #from langchain_core.messages import HumanMessage
 from langchain_core.messages import SystemMessage
-from langgraph.graph import StateGraph, START, END
+from langgraph.graph import StateGraph, START, END, MessagesState
 from langgraph.prebuilt import ToolNode, tools_condition
+from langchain_core.runnables import RunnableConfig
 # Tools for database manipulation
 from tools.database_tools import (create_user_tool, delete_user_tool, update_user_tool, get_users_tool)
 
@@ -60,43 +61,43 @@ llm = ChatOllama(
 
 llm_with_tools = llm.bind_tools(tools)
 
-class AgentState(TypedDict):
-    messages: list
+#class AgentState(TypedDict):
+#    messages: list
 
 #############################################
 # LLM node
 #############################################
-def call_llm(state: AgentState):
+def call_llm(state: MessagesState, config: RunnableConfig):
+    # Gets the permission level
+    permission_level = config["configurable"]["permission_level"]
+
+    system_prompt = f"""
+    {SYSTEM_PROMPT}
+    The current user's permission level is: {permission_level}
+    
+    When using a tool, take into account this permission level when deciding whether the user is authorized or allowed to perform this action. If they are not authorized, Let them know that you were unable to perform the task because they were not at a sufficient permission level.
+    """
+
+
     messages = [
-        SystemMessage(content=SYSTEM_PROMPT)    
+        SystemMessage(content=system_prompt)    
     ] + state["messages"]
 
     response = llm_with_tools.invoke(messages)
 
     return {
         "messages": [response]
-        "messages": [response]
     }
 
 #############################################
 # LangGraph
 #############################################
-graph = StateGraph(AgentState)
+graph = StateGraph(MessagesState)
 
 graph.add_node("llm", call_llm)
 graph.add_node("tools", ToolNode(tools))
 
-graph.add_node("tools", ToolNode(tools))
-
 graph.add_edge(START, "llm")
-
-# Determines if a tool call is needed. if not, it doesnt need to create this edge, otherwise, it gets the tool and uses it.
-graph.add_conditional_edges(
-    "llm",
-    tools_condition
-)
-
-graph.add_edge("tools", "llm")
 
 # Determines if a tool call is needed. if not, it doesnt need to create this edge, otherwise, it gets the tool and uses it.
 graph.add_conditional_edges(
