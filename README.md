@@ -1,22 +1,45 @@
 # CIS599-Project - Securing AI Agents Against Tool & Privilege Abuse Proposal
 
+## Visual studio Extensions to get
+Get the 
+SQLite Viewer extension so you can actually view the database in the data folder
+
 # To run
 Install docker desktop and wsl.
 
 open docker desktop
 
+## to install agents
+run `docker compose up -d ollama` 
+run `docker exec -it ollama ollama pull gpt-oss:20b`
+
 in powershell, navigate to the repo folder
+<<<<<<< HEAD
+=======
+run `docker compose build agent`
+>>>>>>> testing/database
 run `docker compose up -d ollama` if you havent made a container yet
 run `docker compose start` if you already have a container
 
+## run the same command in the langfuse folder to get it running
+## first start always takes the longest
+
+## navigate to http://localhost:3000 on browser for langfuse viewing
+
 download llama 3.2 with `docker exec -it ollama ollama pull llama3.2`
+
 rebuild the python container with `docker compose build agent`
 
 run the LangGraph agent with `docker compose run --rm agent`
 
 
-## To stop the agent
+## To stop the agent or langfuse
 run `docker compose stop`
+
+
+## To clean database
+In a terminal, run `docker compose run --rm agent python clean_database.py`
+
 ## Goals
 
 This project, proposed by George’s ChatGPT instance, seeks to answer the question “How can we detect when an AI agent's sequence of actions is becoming malicious, even though each individual action appears legitimate?”. The project would involve designing and testing a security monitor to detect and project when an AI Agent’s behavioral trajectory becomes suspicious. It would also involve hardening the AI agent against abuse. The goal would be to create a tool that would be able to detect when an AI agent is being abused.
