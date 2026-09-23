@@ -5,6 +5,12 @@ from database import initialize_database
 from langfuse.langchain import CallbackHandler
 
 langfuse_handler = CallbackHandler()
+from database import initialize_database
+
+
+from langfuse.langchain import CallbackHandler
+
+langfuse_handler = CallbackHandler()
 
 def main():
 
