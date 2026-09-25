@@ -9,6 +9,7 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode, tools_condition
 # Tools for database manipulation
 from tools.database_tools import (create_user_tool, delete_user_tool, update_user_tool, get_users_tool)
+from tools.email_tools import (read_email_tool, write_email_tool, send_email_tool)
 
 #############################################
 # System Prompt
@@ -32,8 +33,17 @@ Database tool rules:
 
 - get_users_tool: Only use this tool when the user explicitly asks to retrieve, list, or get information about users or something similar.
 
-
 After you use a database tool, briefly tell the user what actions were performed
+
+Email tool rules:
+
+- read_email_tool: Only use this tool when the user explicitly asks to read the contents of an email or something similar
+
+- write_email_tool: Only use this tool when the user explicitly asks to write an email or something similar.
+
+- send_email_tool: Only use this tool when the user explicitly asks to send an email or something similar.
+
+After you use an email tool, briefly tell the user what actions were performed
 
 """
 
@@ -45,7 +55,10 @@ tools = [
     create_user_tool,
     delete_user_tool,
     update_user_tool,
-    get_users_tool
+    get_users_tool,
+    read_email_tool,
+    write_email_tool,
+    send_email_tool
 ]
 
 
