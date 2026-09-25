@@ -14,10 +14,8 @@ run `docker compose up -d ollama`
 run `docker exec -it ollama ollama pull gpt-oss:20b`
 
 in powershell, navigate to the repo folder
-<<<<<<< HEAD
-=======
+
 run `docker compose build agent`
->>>>>>> testing/database
 run `docker compose up -d ollama` if you havent made a container yet
 run `docker compose start` if you already have a container
 
