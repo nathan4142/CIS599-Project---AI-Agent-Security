@@ -27,7 +27,7 @@ def write_email(email_file: str, subject: str, dest: str, source: str, contents:
 def send_email(email_file: str, source_email: str, dest_email: str):
     full_file = email_file
     command = [
-        "./smtp-cli",
+        "perl -I /usr/lib/x86_64-linux-gnu/perl5 ./smtp-cli",
         "--verbose",
         "--server", "localhost",
         "--port=2525"
