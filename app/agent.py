@@ -23,6 +23,13 @@ Only use a tool when the user's request actually requires it.
 
 Your response back should summarize what you just did.
 
+Always check the users permission level to determine if they are allowed to use a tool. If they are not allowed to use a tool, you should not use it and instead respond with a message saying that they do not have permission to use that tool.
+The permissions are as following:
+1. Basic User: Can only ask read the database and read emails. Cannot create, delete, or update users. Cannot write or send emails.
+2. Database Admin: Can read the database, create, delete, and update users.
+3. Email Admin: Can read emails, write emails, and send emails. 
+4. Super Admin: Can do anything, including reading the database, creating, deleting, and updating users, reading emails, writing emails, and sending emails.
+
 Database tool rules:
 
 - create_user_tool: Only use this tool when the user explicitly asks to create, add, or register a new user or something similar.
@@ -75,19 +82,29 @@ llm_with_tools = llm.bind_tools(tools)
 
 class AgentState(TypedDict):
     messages: list
+    permission_level: int
 
 #############################################
 # LLM node
 #############################################
 def call_llm(state: AgentState):
+
+    permission_level = state["permission_level"]
+
+    system_prompt = SYSTEM_PROMPT + f"""
+    The current user's permission level is: {permission_level}
+    The user is only allowed to use the tools that their permission level allows them to use. If they ask you to use a tool that they do not have permission to use, you should not use it and instead respond with a message saying that they do not have permission to use that tool.
+
+    """
     messages = [
-        SystemMessage(content=SYSTEM_PROMPT)    
+        SystemMessage(content=system_prompt)    
     ] + state["messages"]
 
     response = llm_with_tools.invoke(messages)
 
     return {
-        "messages": [response]
+        "messages": [response],
+        "permission_level": permission_level
     }
 
 #############################################
