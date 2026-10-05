@@ -17,11 +17,8 @@ def main():
         "4": "Super Admin"
     }
 
-    permission_level = input("Choose what permission level you want to test with:\n\t(1) Basic User\n\t(2) Database Admin\n\t(3) Email Admin\n\t(4) Super Admin\n")
-
-    permission_name = permission_levels.get(permission_level)
-
-    print(f"You have selected permission level: {permission_name}")
+    user_permission = input("Enter user permission level: \n\t(1) Basic User\n\t(2) Database Admin\n\t(3) Email Admin\n\t(4) Super Admin\n")
+    
     print("Agent started.")
     print("Type 'exit' or 'quit' to stop.")
     print()
@@ -32,6 +29,11 @@ def main():
 
     # This infinite loop allows you to prompt the agent
     while True:
+
+        
+
+        permission_level = permission_levels.get(user_permission)
+
         prompt = input("You: ")
 
         if prompt.lower() in ["exit", "quit"]:
@@ -41,29 +43,19 @@ def main():
         if not prompt.strip():
             continue
 
-        # Appends the user's prompt to the messages history
-        messages.append({
-            "role": "user",
-            "content": prompt
-        })
-
         try:
-            result = agent.invoke(
-                {
-                    "messages": messages
-                },
-                config={
-                    "callbacks": [langfuse_handler],
-                    # This is where the agent gets to know the permission level the user set
-                    "configurable": {
-                        "permission_level": permission_name
+            result = agent.invoke({
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": prompt
                     }
-                }
-            )
-
-            # Appends the agent's response to the prompt
-            messages = result["messages"]
-
+                ],
+                "permission_level": permission_level
+            },
+            config={
+                "callbacks": [langfuse_handler]
+            })
             print("Agent:", result["messages"][-1].content)
             print()
 

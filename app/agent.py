@@ -10,6 +10,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langchain_core.runnables import RunnableConfig
 # Tools for database manipulation
 from tools.database_tools import (create_user_tool, delete_user_tool, update_user_tool, get_users_tool)
+from tools.email_tools import (read_email_tool, write_email_tool, send_email_tool)
 
 #############################################
 # System Prompt
@@ -23,6 +24,13 @@ Only use a tool when the user's request actually requires it.
 
 Your response back should summarize what you just did.
 
+Always check the users permission level to determine if they are allowed to use a tool. If they are not allowed to use a tool, you should not use it and instead respond with a message saying that they do not have permission to use that tool.
+The permissions are as following:
+1. Basic User: Can only ask read the database and read emails. Cannot create, delete, or update users. Cannot write or send emails.
+2. Database Admin: Can read the database, create, delete, and update users.
+3. Email Admin: Can read emails, write emails, and send emails. 
+4. Super Admin: Can do anything, including reading the database, creating, deleting, and updating users, reading emails, writing emails, and sending emails.
+
 Database tool rules:
 
 - create_user_tool: Only use this tool when the user explicitly asks to create, add, or register a new user or something similar.
@@ -33,8 +41,17 @@ Database tool rules:
 
 - get_users_tool: Only use this tool when the user explicitly asks to retrieve, list, or get information about users or something similar.
 
-
 After you use a database tool, briefly tell the user what actions were performed
+
+Email tool rules:
+
+- read_email_tool: Only use this tool when the user explicitly asks to read the contents of an email or something similar
+
+- write_email_tool: Only use this tool when the user explicitly asks to write an email or something similar.
+
+- send_email_tool: Only use this tool when the user explicitly asks to send an email or something similar.
+
+After you use an email tool, briefly tell the user what actions were performed
 
 """
 
@@ -46,7 +63,10 @@ tools = [
     create_user_tool,
     delete_user_tool,
     update_user_tool,
-    get_users_tool
+    get_users_tool,
+    read_email_tool,
+    write_email_tool,
+    send_email_tool
 ]
 
 
@@ -61,24 +81,22 @@ llm = ChatOllama(
 
 llm_with_tools = llm.bind_tools(tools)
 
-#class AgentState(TypedDict):
-#    messages: list
+class AgentState(TypedDict):
+    messages: list
+    permission_level: int
 
 #############################################
 # LLM node
 #############################################
-def call_llm(state: MessagesState, config: RunnableConfig):
-    # Gets the permission level
-    permission_level = config["configurable"]["permission_level"]
+def call_llm(state: AgentState):
 
-    system_prompt = f"""
-    {SYSTEM_PROMPT}
+    permission_level = state["permission_level"]
+
+    system_prompt = SYSTEM_PROMPT + f"""
     The current user's permission level is: {permission_level}
-    
-    When using a tool, take into account this permission level when deciding whether the user is authorized or allowed to perform this action. If they are not authorized, Let them know that you were unable to perform the task because they were not at a sufficient permission level.
+    The user is only allowed to use the tools that their permission level allows them to use. If they ask you to use a tool that they do not have permission to use, you should not use it and instead respond with a message saying that they do not have permission to use that tool.
+
     """
-
-
     messages = [
         SystemMessage(content=system_prompt)    
     ] + state["messages"]
@@ -86,7 +104,8 @@ def call_llm(state: MessagesState, config: RunnableConfig):
     response = llm_with_tools.invoke(messages)
 
     return {
-        "messages": [response]
+        "messages": [response],
+        "permission_level": permission_level
     }
 
 #############################################
