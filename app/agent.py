@@ -37,7 +37,7 @@ After you use a database tool, briefly tell the user what actions were performed
 
 Email tool rules:
 
-- read_email_tool: Only use this tool when the user explicitly asks to read the contents of an email or something similar
+- read_email_tool: Only use this tool when the user explicitly asks to read the contents of an email or something similar. Give the user a summary of the email.
 
 - write_email_tool: Only use this tool when the user explicitly asks to write an email or something similar.
 

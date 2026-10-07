@@ -20,7 +20,7 @@ def read_email_tool(email_file: str) -> str:
     """Read a txt file containing an email"""
 
     contents = read_email(email_file)
-    return f"Read email {email_file}: \n{contents}"
+    return f"Read email {email_file}: {contents}"
 
 # Tool used for writing an email
 @tool
