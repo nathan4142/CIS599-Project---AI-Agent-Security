@@ -48,6 +48,8 @@ class TaskAuthorizer:
         # Gets the users permission level and actions they are allowed to perform for comparison against what the agent determines tools needed
         user_permissions = self.ROLE_PERMISSIONS.get(permission_level, set())
 
+        task_action = self.ROLE_PERMISSIONS.get("Super Admin", set())
+
         # This makes sure that what the agent determines the tools needed are within the users permission level.
         authorized_action = (
             task_action & user_permissions

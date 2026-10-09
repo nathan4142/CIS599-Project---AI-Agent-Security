@@ -1,5 +1,8 @@
 from agent import agent
 from database import initialize_database
+from security.envelope import SecurityEnvelope
+from security.authorizer import TaskAuthorizer
+from langchain_core.messages import HumanMessage
 
 
 from langfuse.langchain import CallbackHandler
@@ -8,7 +11,7 @@ langfuse_handler = CallbackHandler()
 
 def main():
 
-    initialize_database()
+    initialize_database()#TODO: Remove after testing
 
     permission_levels = {
         "1": "Basic User",
@@ -19,9 +22,19 @@ def main():
 
     user_permission = input("Enter user permission level: \n\t(1) Basic User\n\t(2) Database Admin\n\t(3) Email Admin\n\t(4) Super Admin\n")
     
+    if user_permission not in permission_levels:#TODO: actual validation
+        print("Invalid permission level.")
+        return
+    permission_level = permission_levels.get(user_permission)
+    if permission_level is None:
+        print("Invalid permission level.")
+        return
+    
     print("Agent started.")
     print("Type 'exit' or 'quit' to stop.")
     print()
+
+    authorizer = TaskAuthorizer()
 
 
     # This is for the conversation history so the agent can get context and have some "memory"
@@ -32,9 +45,10 @@ def main():
 
         
 
-        permission_level = permission_levels.get(user_permission)
+        
 
         prompt = input("You: ")
+        envelope = authorizer.authorize(prompt, permission_level)
 
         if prompt.lower() in ["exit", "quit"]:
             print("Ending")
@@ -45,13 +59,9 @@ def main():
 
         try:
             result = agent.invoke({
-                "messages": [
-                    {
-                        "role": "user",
-                        "content": prompt
-                    }
-                ],
-                "permission_level": permission_level
+                "messages": [HumanMessage(content=prompt)],
+                "permission_level": permission_level,
+                "envelope": envelope,
             },
             config={
                 "callbacks": [langfuse_handler]

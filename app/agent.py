@@ -1,16 +1,17 @@
 # This is where LangGraph is supposed to live I guess
 # This is where the tools will also be implemented. You will need to get them using a from tools.toolname import toolname
 # I got this code from chatGPT because I couldnt find docs in langgraph for specifically using ollama in a python environment (lines 3-24)
-from typing import TypedDict
+
 from langchain_ollama import ChatOllama
-#from langchain_core.messages import HumanMessage
 from langchain_core.messages import SystemMessage
-from langgraph.graph import StateGraph, START, END, MessagesState
+from langgraph.graph import StateGraph, START, MessagesState
 from langgraph.prebuilt import ToolNode, tools_condition
-from langchain_core.runnables import RunnableConfig
 # Tools for database manipulation
 from tools.database_tools import (create_user_tool, delete_user_tool, update_user_tool, get_users_tool)
 from tools.email_tools import (read_email_tool, write_email_tool, send_email_tool)
+
+from security.envelope import SecurityEnvelope
+from security.reference_monitor import ReferenceMonitor
 
 #############################################
 # System Prompt
@@ -81,9 +82,9 @@ llm = ChatOllama(
 
 llm_with_tools = llm.bind_tools(tools)
 
-class AgentState(TypedDict):
-    messages: list
-    permission_level: int
+class AgentState(MessagesState):
+    permission_level: str
+    envelope: SecurityEnvelope
 
 #############################################
 # LLM node
@@ -111,10 +112,11 @@ def call_llm(state: AgentState):
 #############################################
 # LangGraph
 #############################################
-graph = StateGraph(MessagesState)
+graph = StateGraph(AgentState)#changed from MessagesState
 
+monitor=ReferenceMonitor()
 graph.add_node("llm", call_llm)
-graph.add_node("tools", ToolNode(tools))
+graph.add_node("tools", ToolNode(tools, wrap_tool_call=monitor.handle_tool_call))
 
 graph.add_edge(START, "llm")
 
