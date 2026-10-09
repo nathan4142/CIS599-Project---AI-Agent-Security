@@ -110,13 +110,21 @@ def call_llm(state: AgentState):
     }
 
 #############################################
+# Tool call handler reference
+#############################################
+def handle_tool_call(request, handler):
+    envelope = request.state["security_envelope"]
+    monitor = ReferenceMonitor(envelope)
+    return monitor.handle_tool_call(request, handler)
+
+
+#############################################
 # LangGraph
 #############################################
 graph = StateGraph(AgentState)#changed from MessagesState
 
-monitor=ReferenceMonitor()
 graph.add_node("llm", call_llm)
-graph.add_node("tools", ToolNode(tools, wrap_tool_call=monitor.handle_tool_call))
+graph.add_node("tools", ToolNode(tools, wrap_tool_call=handle_tool_call))
 
 graph.add_edge(START, "llm")
 

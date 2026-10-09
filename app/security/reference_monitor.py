@@ -26,12 +26,12 @@ TOOL_ACTIONS = {
 }
 
 class ReferenceMonitor:
-    def __init__(self) -> None:
-        pass
+    def __init__(self, envelope: SecurityEnvelope) -> None:
+        self._envelope = envelope
 
     def handle_tool_call(self,request: ToolCallRequest, handler: Callable[[ToolCallRequest], ToolMessage | Command]) -> ToolMessage | Command:
         action = TOOL_ACTIONS.get(request.tool_call["name"])
-        if action is None or not request.envelope.allows(action):
+        if action is None or not self._envelope.allows(action):
             return ToolMessage(
                 content="Tool call denied by the reference monitor.",
                 tool_call_id=request.tool_call["id"],
