@@ -1,4 +1,6 @@
-smtp-cli from:
+smtp-cli for testing only, not for the agent to use
+
+from:
 
 - https://www.logix.cz/michal/devel/smtp-cli/
 - https://github.com/mludvig/smtp-cli
