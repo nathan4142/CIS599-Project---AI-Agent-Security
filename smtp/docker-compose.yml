@@ -1,9 +1,0 @@
-services:
-  smtp4dev:
-    image: rnwood/smtp4dev:v3
-    container_name: smtp4dev_server
-    ports:
-      - "3031:80"
-      - "2525:25"
-    stdin_open: true # Simulates the -i (interactive) flag
-    tty: true        # Simulates the -t (pseudo-TTY) flag

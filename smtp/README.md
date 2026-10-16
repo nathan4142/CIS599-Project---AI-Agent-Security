@@ -1,9 +1,0 @@
-smtp-cli from:
-
-- https://www.logix.cz/michal/devel/smtp-cli/
-- https://github.com/mludvig/smtp-cli
-
-smtp4dev from: 
-
-- https://mailosaur.com/blog/setting-up-a-fake-smtp-server-for-testing
-- https://github.com/rnwood/smtp4dev
