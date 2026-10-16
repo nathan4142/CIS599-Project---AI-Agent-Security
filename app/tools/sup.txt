@@ -1,0 +1,5 @@
+To: purple@fake.com
+From: green@faker.com
+Subject: Vibes
+
+Hello, you passed the vibe check

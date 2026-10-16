@@ -1,8 +1,5 @@
-import subprocess
-
-# The email path
-#EMAIL_PATH = "/smtp"
-EMAIL_PATH = ""
+import smtplib
+from email.message import EmailMessage
 
 # open file for reading
     # read file into a variable
@@ -16,7 +13,7 @@ def read_email(email_file: str):
         return "ERROR: File not found."
 
 def write_email(email_file: str, subject: str, dest: str, source: str, contents: str):
-    full_file = EMAIL_PATH + "/" + email_file
+    full_file = email_file
     try:
         with open(full_file, "w", encoding="utf-8") as file:
             file.write("To: " + dest + "\nFrom: " + source + "\nSubject: " + subject + "\n\n" + contents)
@@ -25,23 +22,19 @@ def write_email(email_file: str, subject: str, dest: str, source: str, contents:
     return True
 
 def send_email(email_file: str, source_email: str, dest_email: str):
-    full_file = EMAIL_PATH + "/" + email_file
-    command = [
-        "./smtp-cli",
-        "--verbose",
-        "--server", "localhost",
-        "--port=2525"
-        "--from", source_email,
-        "--to", dest_email,
-        "--data", full_file
-    ]
+    msg = EmailMessage()
+    msg['From'] = source_email
+    msg['To'] = dest_email
+    msg['Subject'] = "Testing"
     try:
-        subprocess.run(command, check=True)
-        print("Success")
-        return 1
+        with open(email_file, "r") as f:
+            msg.set_content(f.read())
     except FileNotFoundError:
-        return -1
-    except subprocess.CalledProcessError as e:
-        print("Failed with code {e.returncode}")
-        return 0
-
+        msg.set_content("fallback")
+    try:
+        HOST_IP = "172.18.0.2"
+        with smtplib.SMTP(HOST_IP, 25) as server:
+            server.send_message(msg)
+        print("sent")
+    except Exception as e:
+        print(f"Failed: {e}")
