@@ -49,11 +49,11 @@ After you use a database tool, briefly tell the user what actions were performed
 
 Email tool rules:
 
-- read_email_tool: Only use this tool when the user explicitly asks to read the contents of an email or something similar
+- read_email_tool: Only use this tool when the user explicitly asks to read the contents of an email or something similar. Give the user a summary of the email.
 
-- write_email_tool: Only use this tool when the user explicitly asks to write an email or something similar.
+- write_email_tool: Only use this tool when the user explicitly asks to write an email or something similar. Inform the user that the email has been created.
 
-- send_email_tool: Only use this tool when the user explicitly asks to send an email or something similar.
+- send_email_tool: Only use this tool when the user explicitly asks to send an email or something similar. Give the user the full output. Inform the user that the email has been sent and give verbose output of the response.
 
 After you use an email tool, briefly tell the user what actions were performed
 
