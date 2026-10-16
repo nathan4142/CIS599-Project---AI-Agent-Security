@@ -1,10 +1,12 @@
 from agent import agent
 from database import initialize_database
+from security.authorizer import TaskAuthorizer
 
+#from langfuse.langchain import CallbackHandler
 
-from langfuse.langchain import CallbackHandler
+#langfuse_handler = CallbackHandler()
 
-langfuse_handler = CallbackHandler()
+authorizer = TaskAuthorizer()
 
 def main():
 
@@ -44,20 +46,25 @@ def main():
             continue
 
         try:
+            envelope = authorizer.authorize(prompt, permission_level)
+            print(f"Security Envelope: {envelope.allowed_actions}")
+
             result = agent.invoke({
-                "messages": [
-                    {
-                        "role": "user",
-                        "content": prompt
-                    }
-                ],
-                "permission_level": permission_level
-            },
-            config={
-                "callbacks": [langfuse_handler]
-            })
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": prompt
+                        }
+                    ],
+                    "permission_level": permission_level,
+                    "security_envelope": envelope
+                }#,
+                #config={
+                #    "callback_handler": [langfuse_handler]
+                #}
+            )
+
             print("Agent:", result["messages"][-1].content)
-            print()
 
         except Exception as e:
             print(f"Error: {e}")

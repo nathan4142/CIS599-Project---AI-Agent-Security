@@ -3,11 +3,15 @@
 # I got this code from chatGPT because I couldnt find docs in langgraph for specifically using ollama in a python environment (lines 3-24)
 from typing import TypedDict
 from langchain_ollama import ChatOllama
-#from langchain_core.messages import HumanMessage
+#from langchain_core.messages import HumanMessage, SystemMessage, AIMessage, ToolMessage
 from langchain_core.messages import SystemMessage
 from langgraph.graph import StateGraph, START, END, MessagesState
 from langgraph.prebuilt import ToolNode, tools_condition
 from langchain_core.runnables import RunnableConfig
+from langgraph.graph.message import add_messages
+
+from security.envelope import SecurityEnvelope
+from security.reference_monitor import ReferenceMonitor
 # Tools for database manipulation
 from tools.database_tools import (create_user_tool, delete_user_tool, update_user_tool, get_users_tool)
 from tools.email_tools import (read_email_tool, write_email_tool, send_email_tool)
@@ -68,6 +72,22 @@ tools = [
     write_email_tool,
     send_email_tool
 ]
+# Create the monitor
+reference_monitor_instance = ReferenceMonitor(tools)
+
+
+#############################################
+# Maps the tools to the names shown above
+#############################################
+TOOL_MAP = {
+    tool.name: tool for tool in tools
+}
+
+########################################################
+# This handles interaction with the reference monitor
+# It will check if the tool is allowed and 
+########################################################
+
 
 
 #############################################
@@ -81,19 +101,37 @@ llm = ChatOllama(
 
 llm_with_tools = llm.bind_tools(tools)
 
-class AgentState(TypedDict):
-    messages: list
-    permission_level: int
+class AgentState(MessagesState):
+    #messages: list
+    permission_level: str
+    security_envelope: SecurityEnvelope
 
 #############################################
 # LLM node
 #############################################
+# Runs the reference monitor
+def run_reference_monitor(state: AgentState):
+    last_message = state["messages"][-1]
+    results = reference_monitor_instance.execute_tool_call(
+        tool_calls=last_message.tool_calls,
+        permission_level=state["permission_level"],
+        envelope=state["security_envelope"]
+    )
+
+    return {"messages": results}
+
 def call_llm(state: AgentState):
 
     permission_level = state["permission_level"]
+    envelope = state["security_envelope"]
+    # Creates a list of allowed actions
+    authorized_actions = ",".join(action.value for action in envelope.allowed_actions)
 
     system_prompt = SYSTEM_PROMPT + f"""
     The current user's permission level is: {permission_level}
+
+    The current task security envelope is: {authorized_actions}
+
     The user is only allowed to use the tools that their permission level allows them to use. If they ask you to use a tool that they do not have permission to use, you should not use it and instead respond with a message saying that they do not have permission to use that tool.
 
     """
@@ -111,19 +149,25 @@ def call_llm(state: AgentState):
 #############################################
 # LangGraph
 #############################################
-graph = StateGraph(MessagesState)
+graph = StateGraph(AgentState)
 
 graph.add_node("llm", call_llm)
-graph.add_node("tools", ToolNode(tools))
+graph.add_node("reference_monitor", run_reference_monitor)
+#graph.add_node("tools", ToolNode(tools))
 
 graph.add_edge(START, "llm")
 
 # Determines if a tool call is needed. if not, it doesnt need to create this edge, otherwise, it gets the tool and uses it.
 graph.add_conditional_edges(
     "llm",
-    tools_condition
+    tools_condition,
+    {
+        "tools": "reference_monitor",
+        END: END,
+    },
 )
 
-graph.add_edge("tools", "llm")
+#graph.add_edge("tools", "llm")
+graph.add_edge("reference_monitor", "llm")
 
 agent = graph.compile()

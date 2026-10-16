@@ -10,8 +10,26 @@
 # 2. Send the envelope to the agent with tools and to the reference monitor. Since we cant trust the agent with tools to not modify the envelope, we send a copy of it to compare against
 # to the reference monitor.
 
+import json
+from pydantic import BaseModel, Field
+from langchain_ollama import ChatOllama
+
 from .actions import Action
 from .envelope import SecurityEnvelope
+
+
+# ChatGPT suggested to use Pydantic when I asked how I should implement an agent to parse this input. This class will define the agent
+# See the following which I looked at along with suggestions from ChatGPT to implement this class: https://pydantic.dev/docs/validation/dev/get-started/
+class TaskActionProposal(BaseModel):
+    """Structured output from task-authorizer LLM."""
+
+    task_summary: str = Field(
+        description="A short summary of the task to be performed, in natural language."
+    )
+
+    actions: list[Action] = Field(
+        description="The minimum set of actions needed to complete the users requestsed task. Use only the defined actions"
+    )
 
 class TaskAuthorizer:
     # What roles get what permissions
@@ -42,14 +60,58 @@ class TaskAuthorizer:
         }
     }
 
+    def __init__(self):
+        self.llm = ChatOllama(
+            model="llama3.2",
+            temperature=0
+        )
+
+        self.authorizer_agent = self.llm.with_structured_output(
+            TaskActionProposal
+        )
+
     def authorize(self, prompt: str, permission_level: str) -> SecurityEnvelope:
         # TODO: Implement an agent that reads the prompt and generates a task-specific envelope based on the user's permission level.
         # task_action = output from the agent
         # Gets the users permission level and actions they are allowed to perform for comparison against what the agent determines tools needed
         user_permissions = self.ROLE_PERMISSIONS.get(permission_level, set())
 
+
+        # Gives the agent what the actions are for the users roles
+        available_actions = sorted(action.value for action in user_permissions)
+
+        system_prompt = f"""
+        You are a task authorizer agent.
+
+        Your job is to read a user's input and identify the minimum actions needed to fulfill the users request.
+
+        Valid actions:
+        - DB_READ: Read the database
+        - DB_CREATE: Create a new user in the database
+        - DB_UPDATE: Update an existing user in the database
+        - DB_DELETE: Delete a user from the database
+        - EMAIL_READ: Read emails
+        - EMAIL_WRITE: Write an email
+        - EMAIL_SEND: Send an email
+
+        The user's role is: {permission_level}
+
+        The user's available actions are: {json.dumps(available_actions)}
+
+        Make no mistakes.
+        """
+        #ChatGPT helped me with this part.
+        proposal = self.authorizer_agent.invoke([
+            ("system", system_prompt),
+            (
+                "human",
+                f"Analyze this user's task and determin its minimum required actions:\n{prompt}"
+            )
+        ])
+
+        task_actions = set(proposal.actions)
         # This makes sure that what the agent determines the tools needed are within the users permission level.
         authorized_action = (
-            task_action & user_permissions
+            task_actions & user_permissions
         )
         return SecurityEnvelope(allowed_actions=frozenset(authorized_action))
