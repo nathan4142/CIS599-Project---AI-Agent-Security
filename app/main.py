@@ -32,8 +32,7 @@ def main():
     # This infinite loop allows you to prompt the agent
     while True:
 
-        
-
+    
         permission_level = permission_levels.get(user_permission)
 
         prompt = input("You: ")

@@ -79,9 +79,9 @@ reference_monitor_instance = ReferenceMonitor(tools)
 #############################################
 # Maps the tools to the names shown above
 #############################################
-TOOL_MAP = {
-    tool.name: tool for tool in tools
-}
+#TOOL_MAP = {
+#    tool.name: tool for tool in tools
+#}
 
 ########################################################
 # This handles interaction with the reference monitor
