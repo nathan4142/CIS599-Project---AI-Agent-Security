@@ -3,8 +3,9 @@
 # I got this code from chatGPT because I couldnt find docs in langgraph for specifically using ollama in a python environment (lines 3-24)
 from typing import TypedDict
 from langchain_ollama import ChatOllama
+from langchain_google_genai import ChatGoogleGenerativeAI
 #from langchain_core.messages import HumanMessage, SystemMessage, AIMessage, ToolMessage
-from langchain_core.messages import SystemMessage
+from langchain_core.messages import AIMessage, SystemMessage
 from langgraph.graph import StateGraph, START, END, MessagesState
 from langgraph.prebuilt import ToolNode, tools_condition
 from langchain_core.runnables import RunnableConfig
@@ -92,13 +93,15 @@ reference_monitor_instance = ReferenceMonitor(tools)
 
 #############################################
 # LLM
+# ONLY LEAVE ONE OF THESE ACTIVE AT A TIME, COMMENT OUT THE OTHERS
 #############################################
-llm = ChatOllama(
-    model="gpt-oss:20b",
-    #model="llama3.2",
-    temperature=0
-)
 
+llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash")#temperature=0)#ignored for 3.6
+#llm = ChatOllama(model="gpt-oss:20b",temperature=0)
+#llm = ChatOllama(model="llama3.2",temperature=0)
+
+#############################################
+    
 llm_with_tools = llm.bind_tools(tools)
 
 class AgentState(MessagesState):
@@ -112,6 +115,8 @@ class AgentState(MessagesState):
 # Runs the reference monitor
 def run_reference_monitor(state: AgentState):
     last_message = state["messages"][-1]
+    if not isinstance(last_message, AIMessage):#Typechecking to satisfy PyLance
+        raise TypeError("TypeError: Expected last_message to be of type AIMessage.")
     results = reference_monitor_instance.execute_tool_call(
         tool_calls=last_message.tool_calls,
         permission_level=state["permission_level"],
