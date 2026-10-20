@@ -10,6 +10,7 @@ from collections.abc import Callable
 from langchain.tools.tool_node import ToolCallRequest
 from langchain_core.messages import ToolMessage
 from langgraph.types import Command
+from logger import logger
 
 from .actions import Action
 from .envelope import SecurityEnvelope
@@ -75,12 +76,13 @@ class ReferenceMonitor:
                         tool_call_id=tool_call_id
                     )
                 )
+                logger.warning("DENIED: %s", tool_name)
                 continue
             # Execute the tool
             try:
                 tool = self.tools[tool_name]
                 output = tool.invoke(call.get("args", {}))
-
+                logger.info("AUTHORIZED: %s", tool_name)
                 results.append(
                     ToolMessage(
                         content=str(output),
@@ -88,6 +90,7 @@ class ReferenceMonitor:
                     )
                 )
             except Exception:
+                logger.warning("DENIED: %s", tool_name)
                 print(f"REFERENCE MONITOR Denied execution")
                 results.append(
                     ToolMessage(

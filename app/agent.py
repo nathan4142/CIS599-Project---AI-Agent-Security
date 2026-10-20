@@ -16,6 +16,9 @@ from security.reference_monitor import ReferenceMonitor
 from tools.database_tools import (create_user_tool, delete_user_tool, update_user_tool, get_users_tool)
 from tools.email_tools import (read_email_tool, write_email_tool, send_email_tool)
 
+# Logger logging thing
+from logger import logger
+
 #############################################
 # System Prompt
 #############################################
@@ -96,7 +99,8 @@ reference_monitor_instance = ReferenceMonitor(tools)
 llm = ChatOllama(
     model="gpt-oss:20b",
     #model="llama3.2",
-    temperature=0
+    temperature=0,
+    reasoning=True
 )
 
 llm_with_tools = llm.bind_tools(tools)
@@ -111,14 +115,40 @@ class AgentState(MessagesState):
 #############################################
 # Runs the reference monitor
 def run_reference_monitor(state: AgentState):
-    last_message = state["messages"][-1]
-    results = reference_monitor_instance.execute_tool_call(
-        tool_calls=last_message.tool_calls,
-        permission_level=state["permission_level"],
-        envelope=state["security_envelope"]
-    )
 
-    return {"messages": results}
+    last_message = state["messages"][-1]
+
+    logger.info("Reference monitor started")
+
+    for tool_call in last_message.tool_calls:
+        logger.info(
+            "CHECKING TOOL: %s | args=%s",
+            tool_call["name"],
+            tool_call["args"]
+        )
+
+    try:
+        results = reference_monitor_instance.execute_tool_call(
+            tool_calls=last_message.tool_calls,
+            permission_level=state["permission_level"],
+            envelope=state["security_envelope"]
+        )
+
+        for result in results:
+            logger.info(
+                "TOOL RESULT: %s | content=%s",
+                getattr(result, "name", "unknown"),
+                result.content
+            )
+
+        logger.info("Reference monitor finished")
+
+        return {"messages": results}
+
+    except Exception:
+        logger.exception("Reference monitor failed")
+        raise
+
 
 def call_llm(state: AgentState):
 
@@ -138,8 +168,34 @@ def call_llm(state: AgentState):
     messages = [
         SystemMessage(content=system_prompt)    
     ] + state["messages"]
+    
+    logger.info("LLM node started")
+    logger.info("Permission level: %s", permission_level)
+    logger.info("Authorized actions: %s", authorized_actions)
 
     response = llm_with_tools.invoke(messages)
+    
+     # Log reasoning separately from the final answer
+    reasoning = response.additional_kwargs.get(
+        "reasoning_content"
+    )
+
+    if reasoning:
+        logger.debug("MODEL REASONING:\n%s", reasoning)
+
+    # Log tool requests
+    if response.tool_calls:
+        for tool_call in response.tool_calls:
+            logger.info(
+                "TOOL REQUEST: %s | args=%s",
+                tool_call["name"],
+                tool_call["args"]
+            )
+    else:
+        logger.info("LLM requested no tools")
+
+    logger.info("LLM RESPONSE: %s", response.content)
+    logger.info("LLM node finished")
 
     return {
         "messages": [response],

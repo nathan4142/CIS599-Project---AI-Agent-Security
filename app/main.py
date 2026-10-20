@@ -1,6 +1,7 @@
 from agent import agent
 from database import initialize_database
 from security.authorizer import TaskAuthorizer
+from logger import logger
 
 #from langfuse.langchain import CallbackHandler
 
@@ -45,8 +46,16 @@ def main():
             continue
 
         try:
+            logger.info("=" * 60)
+            logger.info("NEW USER REQUEST: %s", prompt)
+            
             envelope = authorizer.authorize(prompt, permission_level)
             print(f"Security Envelope: {envelope.allowed_actions}")
+            
+            logger.info(
+                "Security envelope: %s",
+                envelope.allowed_actions
+            )
 
             result = agent.invoke({
                     "messages": [
@@ -57,15 +66,15 @@ def main():
                     ],
                     "permission_level": permission_level,
                     "security_envelope": envelope
-                }#,
-                #config={
-                #    "callback_handler": [langfuse_handler]
-                #}
+                }
             )
 
             print("Agent:", result["messages"][-1].content)
+            logger.info("FINAL ANSWER: %s", result["messages"][-1].content)
+            logger.info("Request completed")
 
         except Exception as e:
+            logger.exception("Agent execution failed")
             print(f"Error: {e}")
             print()
 

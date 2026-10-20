@@ -19,11 +19,6 @@ run `docker compose build agent`
 run `docker compose up -d ollama` if you havent made a container yet
 run `docker compose start` if you already have a container
 
-## run the same command in the langfuse folder to get it running
-## first start always takes the longest
-
-## navigate to http://localhost:3000 on browser for langfuse viewing
-
 download llama 3.2 with `docker exec -it ollama ollama pull llama3.2`
 
 rebuild the python container with `docker compose build agent`
