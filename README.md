@@ -3,7 +3,9 @@
 ## Setup
 Install Docker Desktop and WSL if using Windows. If using linux, only the official Docker package is required.
 
-Install required packages using 'pip install -r requirements.txt' (command may differ, depending on environment)
+Install required packages using 'pip install -r requirements.txt' (command may differ, depending on Python environment)
+
+To set up the email server, reference: "smtp/README.md"
 
 
 ## Recommended Visual Studio Extensions

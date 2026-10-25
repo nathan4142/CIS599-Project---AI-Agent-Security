@@ -96,8 +96,8 @@ reference_monitor_instance = ReferenceMonitor(tools)
 # ONLY LEAVE ONE OF THESE ACTIVE AT A TIME, COMMENT OUT THE OTHERS
 #############################################
 
-llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash")#temperature=0)#ignored for 3.6
-#llm = ChatOllama(model="gpt-oss:20b",temperature=0)
+#llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash")#temperature=0)#ignored for 3.6
+llm = ChatOllama(model="gpt-oss:20b",temperature=0)
 #llm = ChatOllama(model="llama3.2",temperature=0)
 
 #############################################

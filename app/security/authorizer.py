@@ -62,8 +62,9 @@ class TaskAuthorizer:
     }
 
     def __init__(self): # Only select one
-        #self.llm = ChatOllama(model="llama3.2",temperature=0)
-        self.llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash",temperature=0)
+        # Set up the LLM to use for the authorizer agent. I have it set to use Ollama, but you can switch it to Google Gemini if you want. Just uncomment the line below and comment out the Ollama line.
+        self.llm = ChatOllama(model="llama3.2",temperature=0)
+        #self.llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash",temperature=0)
 
         self.authorizer_agent = self.llm.with_structured_output(
             TaskActionProposal
