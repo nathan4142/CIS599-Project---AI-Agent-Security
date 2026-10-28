@@ -3,6 +3,11 @@ services:
   ollama: 
     image: ollama/ollama
     container_name: ollama
+    #deploy: #testing mem lim
+      #resources: #testing mem lim
+        #limits: #testing mem lim
+          #memory: 32g #testing mem lim
+          #cpus: "1.0" #testing core lim
     ports: 
       - "11434:11434"
     volumes:
@@ -11,10 +16,16 @@ services:
   agent:
     build: .
     container_name: ai-agent
+    #deploy: #testing mem lim
+      #resources: #testing mem lim
+        #limits: #testing mem lim
+          #memory: 32g #testing mem lim
+          #cpus: "1.0" #testing core lim
     depends_on:
       - ollama
     environment:
       OLLAMA_HOST: http://ollama:11434
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
     volumes:
       - ./app:/app
       - ./data:/data

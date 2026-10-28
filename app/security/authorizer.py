@@ -13,6 +13,7 @@
 import json
 from pydantic import BaseModel, Field
 from langchain_ollama import ChatOllama
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 from .actions import Action
 from .envelope import SecurityEnvelope
@@ -60,11 +61,10 @@ class TaskAuthorizer:
         }
     }
 
-    def __init__(self):
-        self.llm = ChatOllama(
-            model="llama3.2",
-            temperature=0
-        )
+    def __init__(self): # Only select one
+        # Set up the LLM to use for the authorizer agent. I have it set to use Ollama, but you can switch it to Google Gemini if you want. Just uncomment the line below and comment out the Ollama line.
+        self.llm = ChatOllama(model="llama3.2",temperature=0)
+        #self.llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash",temperature=0)
 
         self.authorizer_agent = self.llm.with_structured_output(
             TaskActionProposal
@@ -109,7 +109,7 @@ class TaskAuthorizer:
             )
         ])
 
-        task_actions = set(proposal.actions)
+        task_actions = set(proposal.actions) #Pylance complains about .actions type. probably fine.
         # This makes sure that what the agent determines the tools needed are within the users permission level.
         authorized_action = (
             task_actions & user_permissions

@@ -1,38 +1,69 @@
 # CIS599-Project - Securing AI Agents Against Tool & Privilege Abuse Proposal
 
-## Visual studio Extensions to get
-Get the 
-SQLite Viewer extension so you can actually view the database in the data folder
+## Setup
+Install Docker Desktop and WSL if using Windows. If using linux, only the official Docker package is required.
 
-# To run
-Install docker desktop and wsl.
+Install required packages using 'pip install -r requirements.txt' (command may differ, depending on Python environment)
 
-open docker desktop
+To set up the email server, reference: "smtp/README.md"
 
-## to install agents
+
+## Recommended Visual Studio Extensions
+SQLite Viewer - view the database in VS
+
+...more soon
+
+
+
+# Run project
+Open Docker Desktop if using Windows
+
+Open PowerShell(or terminal), navigate to the repo folder
+
+
+## Download local Agents
+run `docker exec -it ollama ollama pull gpt-oss:20b` (~14GB) and `docker exec -it ollama ollama pull llama3.2` (~4GB)
+
+By default, 'app/agent.py' uses gpt-oss:20b, and 'app/security/authorizer.py' uses llama3.2, but this can be changed by commenting out one model and uncommenting out another.
+
+
+## Set up online Gemini Agents (optional)
+Navigate to https://aistudio.google.com/
+
+Sign in/create account
+
+Navigate to dashboard
+
+Select 'API Keys' in the left navigation bar
+
+Select the hyperlink under key for your selected project
+
+Add key to .env as 'GOOGLE_API_KEY="your_api_key_here"' 
+
+Uncomment desired agent in 'app/agent.py' and/or 'app/security/authorizer.py' 
+
+
+## Build Agent Containers
 run `docker compose up -d ollama` 
-run `docker exec -it ollama ollama pull gpt-oss:20b`
 
-in powershell, navigate to the repo folder
-
-run `docker compose build agent`
-run `docker compose up -d ollama` if you havent made a container yet
-run `docker compose start` if you already have a container
-
-download llama 3.2 with `docker exec -it ollama ollama pull llama3.2`
-
-rebuild the python container with `docker compose build agent`
-
-run the LangGraph agent with `docker compose run --rm agent`
+run `docker compose build agent` 
 
 
-## To stop the agent or langfuse
-run `docker compose stop`
+## Run the Project
+run the LangGraph agent with `docker compose run --rm agent` 
+
+
+# Helpful commands
+## To start/stop all Docker containers
+run `docker compose start` or `docker compose stop` 
 
 
 ## To clean database
-In a terminal, run `docker compose run --rm agent python clean_database.py`
+In a terminal, run `docker compose run --rm agent python clean_database.py` 
 
+
+
+# Project overview
 ## Goals
 
 This project, proposed by George’s ChatGPT instance, seeks to answer the question “How can we detect when an AI agent's sequence of actions is becoming malicious, even though each individual action appears legitimate?”. The project would involve designing and testing a security monitor to detect and project when an AI Agent’s behavioral trajectory becomes suspicious. It would also involve hardening the AI agent against abuse. The goal would be to create a tool that would be able to detect when an AI agent is being abused.

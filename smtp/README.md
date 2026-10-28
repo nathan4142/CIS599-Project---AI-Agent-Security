@@ -26,3 +26,5 @@ docker inspect smtp4dev_server --format='{{json .NetworkSettings.Networks}}'
 ```
 
 and use the value in the IPAddress section.
+
+## Dashboard is at localhost:3031
