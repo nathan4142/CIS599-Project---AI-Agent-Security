@@ -32,7 +32,8 @@ def send_email(email_file: str, source_email: str, dest_email: str):
     except FileNotFoundError:
         msg.set_content("fallback")
     try:
-        HOST_IP = "172.18.0.2"
+        HOST_IP = "172.19.0.2"  #This is Nathans
+        #HOST_IP = "172.18.0.2" #This was Makaylas
         with smtplib.SMTP(HOST_IP, 25) as server:
             server.send_message(msg)
         print("sent")
