@@ -57,7 +57,10 @@ def main():
                 envelope.allowed_actions
             )
 
-            result = agent.invoke({
+            thread_id = "cli-session" # thread_id for context tracking
+
+            result = agent.invoke(
+                {
                     "messages": [
                         {
                             "role": "user",
@@ -66,7 +69,8 @@ def main():
                     ],
                     "permission_level": permission_level,
                     "security_envelope": envelope
-                }
+                },
+                config={"configurable": {"thread_id": thread_id}}, # thread_id for context tracking
             )
 
             print("Agent:", result["messages"][-1].content)

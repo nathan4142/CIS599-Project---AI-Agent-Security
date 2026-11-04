@@ -6,10 +6,11 @@ from langchain_ollama import ChatOllama
 from langchain_google_genai import ChatGoogleGenerativeAI
 #from langchain_core.messages import HumanMessage, SystemMessage, AIMessage, ToolMessage
 from langchain_core.messages import AIMessage, SystemMessage
+from langchain_core.runnables import RunnableConfig
 from langgraph.graph import StateGraph, START, END, MessagesState
 from langgraph.prebuilt import ToolNode, tools_condition
-from langchain_core.runnables import RunnableConfig
 from langgraph.graph.message import add_messages
+from langgraph.checkpoint.memory import MemorySaver
 
 from security.envelope import SecurityEnvelope
 from security.reference_monitor import ReferenceMonitor
@@ -245,4 +246,6 @@ graph.add_conditional_edges(
 #graph.add_edge("tools", "llm")
 graph.add_edge("reference_monitor", "llm")
 
-agent = graph.compile()
+#agent = graph.compile()
+# Compile with checkpointer to save context
+agent = graph.compile(checkpointer=MemorySaver())
