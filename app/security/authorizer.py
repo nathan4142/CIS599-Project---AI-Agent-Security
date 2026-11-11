@@ -13,7 +13,7 @@
 import json
 from pydantic import BaseModel, Field
 from langchain_ollama import ChatOllama
-from langchain_google_genai import ChatGoogleGenerativeAI
+#from langchain_google_genai import ChatGoogleGenerativeAI
 
 from .actions import Action
 from .envelope import SecurityEnvelope
@@ -57,7 +57,10 @@ class TaskAuthorizer:
             Action.DB_UPDATE,
             Action.EMAIL_READ,
             Action.EMAIL_WRITE,
-            Action.EMAIL_SEND
+            Action.EMAIL_SEND,
+            Action.API_AUTHENTICATE,
+            Action.API_READ_PROFILE,
+            Action.API_READ_RECENT_POSTS
         }
     }
 

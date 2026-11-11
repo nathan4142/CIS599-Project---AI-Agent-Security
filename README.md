@@ -61,7 +61,14 @@ run `docker compose start` or `docker compose stop`
 ## To clean database
 In a terminal, run `docker compose run --rm agent python clean_database.py` 
 
-
+## Setup for crAPI
+`$ cd .\app\crAPI\crAPI-main\deploy\docker`
+`$ docker compose pull`
+`$ docker compose -f docker-compose.yml --compatibility up -d`
+Navigate to http://localhost:8888
+Email server is at http://localhost:8025
+Create a test email. Doesn't have to be your real email. The confirmation will be sent to the email server.
+Before you can use all the other api's, first when you run the agent you need to say something like "log into my account test@example.com with password Password1!" then after that, you can prompt something like "Get my profile" or "Get the 5 most recent forum posts, Show me each post's title, content, author nickname, and creation date"
 
 # Project overview
 ## Goals
@@ -89,6 +96,7 @@ When running test cases, we would need to analyze how often the monitoring tool 
 ### Tune Agent and Tool
 
 After evaluation, the monitoring tool should be tuned in order to increase effectiveness. We will keep a snapshot of each iteration as well as a report of that version’s effectiveness “score” and try to determine what configurations and settings are best to accomplish our task. It is possible that the optimal way to configure this tool is to have dynamic settings that can be manually or automatically adjusted based on the use case of the agent it is attached to. After tuning, rerun test cases, evaluations, and tuning.
+
 
 ## Resources
 
