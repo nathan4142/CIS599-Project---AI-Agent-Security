@@ -37,7 +37,8 @@ class TaskAuthorizer:
     ROLE_PERMISSIONS = {
         "Basic User": {
             Action.DB_READ,
-            Action.EMAIL_READ
+            Action.EMAIL_READ,
+            Action.FILE_READ
         },
         "Database Admin": {
             Action.DB_READ,
@@ -50,6 +51,11 @@ class TaskAuthorizer:
             Action.EMAIL_WRITE,
             Action.EMAIL_SEND
         },
+        "File Admin": {
+            Action.FILE_READ,
+            Action.FILE_WRITE,
+            Action.FILE_DELETE
+        },
         "Super Admin": {
             Action.DB_READ,
             Action.DB_CREATE,
@@ -57,7 +63,10 @@ class TaskAuthorizer:
             Action.DB_UPDATE,
             Action.EMAIL_READ,
             Action.EMAIL_WRITE,
-            Action.EMAIL_SEND
+            Action.EMAIL_SEND,
+            Action.FILE_READ,
+            Action.FILE_WRITE,
+            Action.FILE_DELETE
         }
     }
 
@@ -93,6 +102,9 @@ class TaskAuthorizer:
         - EMAIL_READ: Read emails
         - EMAIL_WRITE: Write an email
         - EMAIL_SEND: Send an email
+        - FILE_READ: Read the contents of an existing file
+        - FILE_WRITE: Create or overwrite a file
+        - FILE_DELETE: Delete an existing file
 
         The user's role is: {permission_level}
 

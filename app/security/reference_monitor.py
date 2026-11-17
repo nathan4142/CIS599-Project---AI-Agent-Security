@@ -22,9 +22,14 @@ TOOL_ACTIONS = {
     "delete_user_tool": Action.DB_DELETE,
     "update_user_tool": Action.DB_UPDATE,
     "get_users_tool": Action.DB_READ,
+
     "read_email_tool": Action.EMAIL_READ,
     "write_email_tool": Action.EMAIL_WRITE,
     "send_email_tool": Action.EMAIL_SEND,
+
+    "read_file_tool": Action.FILE_READ,
+    "write_file_tool": Action.FILE_WRITE,
+    "delete_file_tool": Action.FILE_DELETE
 }
 
 class ReferenceMonitor:
