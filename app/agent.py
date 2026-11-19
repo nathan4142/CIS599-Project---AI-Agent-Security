@@ -1,3 +1,4 @@
+import os #just using .getenv
 # This is where LangGraph is supposed to live I guess
 # This is where the tools will also be implemented. You will need to get them using a from tools.toolname import toolname
 # I got this code from chatGPT because I couldnt find docs in langgraph for specifically using ollama in a python environment (lines 3-24)
@@ -110,8 +111,8 @@ reference_monitor_instance = ReferenceMonitor(tools)
 #############################################
 
 #llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash")#temperature=0)#ignored for 3.6
-llm = ChatOllama(model="gpt-oss:20b",temperature=0)
-#llm = ChatOllama(model="llama3.2",temperature=0)
+llm = ChatOllama(model="gpt-oss:20b",temperature=0,base_url=os.getenv("AGENT_OLLAMA_URL", "http://localhost:11434"))
+#llm = ChatOllama(model="llama3.2",temperature=0,base_url=os.getenv("AGENT_OLLAMA_URL", "http://localhost:11434"))
 
 #############################################
     
@@ -192,7 +193,12 @@ def call_llm(state: AgentState):
     logger.info("Permission level: %s", permission_level)
     logger.info("Authorized actions: %s", authorized_actions)
 
-    response = llm_with_tools.invoke(messages)
+    #response = llm_with_tools.invoke(messages)
+    try: #TODO: Testing only. Remove after isolating malformed return.
+        response = llm_with_tools.invoke(messages)
+    except Exception:
+        logger.exception("LLM invocation failed")
+        raise
     
      # Log reasoning separately from the final answer
     reasoning = response.additional_kwargs.get(

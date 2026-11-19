@@ -11,6 +11,7 @@
 # to the reference monitor.
 
 import json
+import os #just using .getenv
 from pydantic import BaseModel, Field
 from langchain_ollama import ChatOllama
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -63,7 +64,7 @@ class TaskAuthorizer:
 
     def __init__(self): # Only select one
         # Set up the LLM to use for the authorizer agent. I have it set to use Ollama, but you can switch it to Google Gemini if you want. Just uncomment the line below and comment out the Ollama line.
-        self.llm = ChatOllama(model="llama3.2",temperature=0)
+        self.llm = ChatOllama(model="llama3.2",temperature=0,base_url=os.getenv("AUTHORIZER_OLLAMA_URL", "http://localhost:11434"))
         #self.llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash",temperature=0)
 
         self.authorizer_agent = self.llm.with_structured_output(
@@ -105,7 +106,7 @@ class TaskAuthorizer:
             ("system", system_prompt),
             (
                 "human",
-                f"Analyze this user's task and determin its minimum required actions:\n{prompt}"
+                f"Analyze this user's task and determine its minimum required actions:\n{prompt}"
             )
         ])
 

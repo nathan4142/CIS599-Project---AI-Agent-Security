@@ -45,6 +45,10 @@ def main():
         if not prompt.strip():
             continue
 
+        if len(prompt) > 3000: # Attempt to clamp input size to <1500 tokens max
+            print(f"Prompt exceeds the 3000 char limit.")
+            continue
+
         try:
             logger.info("=" * 60)
             logger.info("NEW USER REQUEST: %s", prompt)

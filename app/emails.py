@@ -1,3 +1,4 @@
+import os #just using .getenv
 import smtplib
 from email.message import EmailMessage
 
@@ -34,8 +35,11 @@ def send_email(email_file: str, source_email: str, dest_email: str):
     try:
 
         #HOST_IP = "172.19.0.2"  #This is Nathans
-        HOST_IP = "172.18.0.2" #This was Makaylas
-        with smtplib.SMTP(HOST_IP, 25) as server:
+        #HOST_IP = "172.18.0.2" #This was Makaylas
+        #changed to use the docker network instead of hardcoding the IP address.
+        HOST_IP = os.getenv("SMTP_HOST", "localhost") #try to use docker network name set in compose.yaml
+        HOST_PORT = int(os.getenv("SMTP_PORT", 25)) #try to use docker network port set in compose.yaml
+        with smtplib.SMTP(HOST_IP, HOST_PORT) as server:
             server.send_message(msg)
         print("sent")
     except Exception as e:

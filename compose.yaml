@@ -1,37 +1,94 @@
 services:
-
-  ollama: 
-    image: ollama/ollama
-    container_name: ollama
-    #deploy: #testing mem lim
-      #resources: #testing mem lim
-        #limits: #testing mem lim
-          #memory: 32g #testing mem lim
-          #cpus: "1.0" #testing core lim
-    ports: 
-      - "11434:11434"
-    volumes:
-      - ollama_data:/root/.ollama
-  
   agent:
     build: .
-    container_name: ai-agent
+    depends_on:
+      agent-llm:
+        condition: service_healthy
+      authorizer-llm:
+        condition: service_healthy
+      smtp4dev:
+        condition: service_started
+    #container_name: ai-agent #not needed
     #deploy: #testing mem lim
       #resources: #testing mem lim
         #limits: #testing mem lim
-          #memory: 32g #testing mem lim
+          #memory: 16g #testing mem lim
           #cpus: "1.0" #testing core lim
-    depends_on:
-      - ollama
     environment:
-      OLLAMA_HOST: http://ollama:11434
-      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      AGENT_OLLAMA_URL: http://agent-llm:11434
+      AUTHORIZER_OLLAMA_URL: http://authorizer-llm:11434
+      SMTP_HOST: smtp4dev
+      SMTP_PORT: "25" #Always 25, left it here anyway
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
     volumes:
       - ./app:/app
       - ./data:/data
+    networks: # internal docker network isolation
+      - agent-llm-net
+      - authorizer-llm-net
+      - smtp-net
     stdin_open: true
     tty: true
     command: python main.py
+
+  agent-llm:
+    image: ollama/ollama
+    gpus: all
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+    #deploy: #testing mem lim
+      #resources: #testing mem lim
+        #limits: #testing mem lim
+          #memory: 32g #testing mem lim
+          #cpus: "1.0" #testing core lim
+    volumes:
+      - agent_ollama_data:/root/.ollama
+    networks: # internal docker network isolation
+      - agent-llm-net
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  authorizer-llm:
+    image: ollama/ollama
+    gpus: all
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+    #deploy: #testing mem lim
+      #resources: #testing mem lim
+        #limits: #testing mem lim
+          #memory: 32g #testing mem lim
+          #cpus: "1.0" #testing core lim
+    volumes:
+      - authorizer_ollama_data:/root/.ollama
+    networks: # internal docker network isolation
+      - authorizer-llm-net
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  smtp4dev:
+    image: rnwood/smtp4dev:v3
+    #container_name: smtp4dev_server #unneeded
+    ports:
+      - "3031:80" # web UI; open http://localhost:3031
+      #- "2525:25" #unneeded for internal docker network; only needed if you want to connect to it from outside the docker network
+    #stdin_open: true #unneeded
+    #tty: true #unneeded
+    networks: # internal docker network isolation
+      - smtp-net
+
+networks: # internal docker network isolation
+  agent-llm-net:
+    internal: true # comment this out to download models from the internet; uncomment to isolate the network
+  authorizer-llm-net:
+    internal: true # comment this out to download models from the internet; uncomment to isolate the network
+  smtp-net: {}
     
 volumes:
-  ollama_data:
+  agent_ollama_data:
+  authorizer_ollama_data:

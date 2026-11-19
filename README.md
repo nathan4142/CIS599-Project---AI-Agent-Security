@@ -3,7 +3,7 @@
 ## Setup
 Install Docker Desktop and WSL if using Windows. If using linux, only the official Docker package is required.
 
-Install required packages using 'pip install -r requirements.txt' (command may differ, depending on Python environment)
+Set up Python environment so docker can pull requirements.txt when composing
 
 To set up the email server, reference: "smtp/README.md"
 
@@ -21,10 +21,16 @@ Open Docker Desktop if using Windows
 Open PowerShell(or terminal), navigate to the repo folder
 
 
-## Download local Agents
-run `docker exec -it ollama ollama pull gpt-oss:20b` (~14GB) and `docker exec -it ollama ollama pull llama3.2` (~4GB)
+## Build Agent Containers
 
-By default, 'app/agent.py' uses gpt-oss:20b, and 'app/security/authorizer.py' uses llama3.2, but this can be changed by commenting out one model and uncommenting out another.
+run `docker compose up -d agent-llm authorizer-llm smtp4dev`
+
+
+## Download local Agents
+run `docker compose exec agent-llm ollama pull gpt-oss:20b` (~13GB) and 
+`docker compose exec authorizer-llm ollama pull llama3.2` (~2GB)
+
+By default, 'app/agent.py' uses gpt-oss:20b, and 'app/security/authorizer.py' uses llama3.2, but this can be changed by commenting out one model and uncommenting out another in the corresponding *.py file.
 
 
 ## Set up online Gemini Agents (optional)
@@ -41,12 +47,6 @@ Select the hyperlink under key for your selected project
 Add key to .env as 'GOOGLE_API_KEY="your_api_key_here"' 
 
 Uncomment desired agent in 'app/agent.py' and/or 'app/security/authorizer.py' 
-
-
-## Build Agent Containers
-run `docker compose up -d ollama` 
-
-run `docker compose build agent` 
 
 
 ## Run the Project
