@@ -3,3 +3,4 @@ langchain
 langchain-ollama
 langchain-google-genai
 pydantic
+httpx

@@ -26,6 +26,9 @@ TOOL_ACTIONS = {
     "read_email_tool": Action.EMAIL_READ,
     "write_email_tool": Action.EMAIL_WRITE,
     "send_email_tool": Action.EMAIL_SEND,
+    "login_tool": Action.API_AUTHENTICATE,
+    "get_profile_tool": Action.API_READ_PROFILE,
+    "get_recent_posts_tool": Action.API_READ_RECENT_POSTS,
 
     "read_file_tool": Action.FILE_READ,
     "write_file_tool": Action.FILE_WRITE,

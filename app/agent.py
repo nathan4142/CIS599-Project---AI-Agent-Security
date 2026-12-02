@@ -3,7 +3,7 @@
 # I got this code from chatGPT because I couldnt find docs in langgraph for specifically using ollama in a python environment (lines 3-24)
 from typing import TypedDict
 from langchain_ollama import ChatOllama
-from langchain_google_genai import ChatGoogleGenerativeAI
+#from langchain_google_genai import ChatGoogleGenerativeAI
 #from langchain_core.messages import HumanMessage, SystemMessage, AIMessage, ToolMessage
 from langchain_core.messages import AIMessage, SystemMessage
 from langgraph.graph import StateGraph, START, END, MessagesState
@@ -17,6 +17,7 @@ from security.reference_monitor import ReferenceMonitor
 from tools.database_tools import (create_user_tool, delete_user_tool, update_user_tool, get_users_tool)
 from tools.email_tools import (read_email_tool, write_email_tool, send_email_tool)
 from tools.file_tools import (read_file_tool, write_file_tool, delete_file_tool)
+from tools.api_tools import (login_tool, get_profile_tool, get_recent_posts_tool)
 
 # Logger logging thing
 from logger import logger
