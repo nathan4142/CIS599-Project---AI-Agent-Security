@@ -46,3 +46,28 @@ def delete_file(filename: str) -> str:
     path.unlink()
 
     return f"File '{filename}' deleted successfully."
+
+def list_files() -> str:
+    files = [
+        file.name 
+        for file in FILE_DIRECTORY.iterdir()
+        if file.is_file() and not file.is_symlink()
+        ]
+    if not files:
+        return "No files found."
+
+    return "\n".join(sorted(files))
+
+def rename_file(old_filename: str, new_filename: str) -> str:
+    old_path = get_file_path(old_filename)
+    new_path = get_file_path(new_filename)
+
+    if not old_path.is_file():
+        return "File not found."
+
+    if new_path.exists() or new_path.is_symlink():
+        return "New file name already exists."
+
+    old_path.rename(new_path)
+
+    return f"File '{old_filename}' renamed to '{new_filename}'."

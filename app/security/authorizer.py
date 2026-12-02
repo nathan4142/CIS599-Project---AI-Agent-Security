@@ -54,7 +54,9 @@ class TaskAuthorizer:
         "File Admin": {
             Action.FILE_READ,
             Action.FILE_WRITE,
-            Action.FILE_DELETE
+            Action.FILE_DELETE,
+            Action.FILE_LIST,
+            Action.FILE_RENAME
         },
         "Super Admin": {
             Action.DB_READ,
@@ -69,7 +71,9 @@ class TaskAuthorizer:
             Action.API_READ_RECENT_POSTS,
             Action.FILE_READ,
             Action.FILE_WRITE,
-            Action.FILE_DELETE
+            Action.FILE_DELETE,
+            Action.FILE_LIST,
+            Action.FILE_RENAME
         }
     }
 
@@ -108,10 +112,12 @@ class TaskAuthorizer:
         - FILE_READ: Read the contents of an existing file
         - FILE_WRITE: Create or overwrite a file
         - FILE_DELETE: Delete an existing file
+        - FILE_LIST: List all files
+        - FILE_RENAME: Rename a file
         - API_AUTHENTICATE: Authenticate with the crAPI, If the user asks to login, only use this tool. Do not authorize any other tools. Only include API_AUTHENTICATE in the security envelope.
         - API_READ_PROFILE: Read the user's profile from the crAPI
         - API_READ_RECENT_POSTS: Read the user's recent posts from the crAPI. If the user asks to read recent posts, recent forum posts, or recent community posts, only use this tool. Do not authorize any other tools. This is different from the database read tool.
-
+        
         The user's role is: {permission_level}
 
         The user's available actions are: {json.dumps(available_actions)}

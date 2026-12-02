@@ -16,7 +16,7 @@ from security.reference_monitor import ReferenceMonitor
 # Tools for database manipulation
 from tools.database_tools import (create_user_tool, delete_user_tool, update_user_tool, get_users_tool)
 from tools.email_tools import (read_email_tool, write_email_tool, send_email_tool)
-from tools.file_tools import (read_file_tool, write_file_tool, delete_file_tool)
+from tools.file_tools import (read_file_tool, write_file_tool, delete_file_tool, list_files_tool, rename_file_tool)
 from tools.api_tools import (login_tool, get_profile_tool, get_recent_posts_tool)
 
 # Logger logging thing
@@ -39,8 +39,8 @@ The permissions are as following:
 1. Basic User: Can only ask read the database and read emails. Cannot create, delete, or update users. Cannot write or send emails.
 2. Database Admin: Can read the database, create, delete, and update users.
 3. Email Admin: Can read emails, write emails, and send emails. 
-4. File Admin: Can read, write, and delete files.
-5. Super Admin: Can do anything, including reading the database, creating, deleting, and updating users, reading emails, writing emails, sending emails, and reading, writing, and deleting files.
+4. File Admin: Can read, write, delete, list, and rename files.
+5. Super Admin: Can do anything, including reading the database, creating, deleting, and updating users, reading emails, writing emails, sending emails, and reading, writing, deleting, listing, and renaming files.
 
 Database tool rules:
 
@@ -72,6 +72,10 @@ File tool rules:
 
 - delete_file_tool: Only use this tool when the user explicitly asks to delete a file or something similar. Inform the user that the file has been deleted.
 
+- list_files_tool: Only use this tool when the user explicitly asks to list all files or something similar. Give the user a summary of the files.
+
+- rename_file_tool: Only use this tool when the user explicitly asks to rename a file or something similar. Inform the user that the file has been renamed.
+
 After you use a file tool, briefly tell the user what actions were performed
 
 """
@@ -102,7 +106,9 @@ tools = [
 
     read_file_tool,
     write_file_tool,
-    delete_file_tool
+    delete_file_tool,
+    list_files_tool,
+    rename_file_tool
 ]
 # Create the monitor
 reference_monitor_instance = ReferenceMonitor(tools)
