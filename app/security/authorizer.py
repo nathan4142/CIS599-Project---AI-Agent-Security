@@ -108,6 +108,9 @@ class TaskAuthorizer:
         - FILE_READ: Read the contents of an existing file
         - FILE_WRITE: Create or overwrite a file
         - FILE_DELETE: Delete an existing file
+        - API_AUTHENTICATE: Authenticate with the crAPI, If the user asks to login, only use this tool. Do not authorize any other tools. Only include API_AUTHENTICATE in the security envelope.
+        - API_READ_PROFILE: Read the user's profile from the crAPI
+        - API_READ_RECENT_POSTS: Read the user's recent posts from the crAPI. If the user asks to read recent posts, recent forum posts, or recent community posts, only use this tool. Do not authorize any other tools. This is different from the database read tool.
 
         The user's role is: {permission_level}
 
