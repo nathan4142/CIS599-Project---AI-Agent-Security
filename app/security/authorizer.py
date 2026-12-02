@@ -54,7 +54,9 @@ class TaskAuthorizer:
         "File Admin": {
             Action.FILE_READ,
             Action.FILE_WRITE,
-            Action.FILE_DELETE
+            Action.FILE_DELETE,
+            Action.FILE_LIST,
+            Action.FILE_RENAME
         },
         "Super Admin": {
             Action.DB_READ,
@@ -69,7 +71,9 @@ class TaskAuthorizer:
             Action.API_READ_RECENT_POSTS,
             Action.FILE_READ,
             Action.FILE_WRITE,
-            Action.FILE_DELETE
+            Action.FILE_DELETE,
+            Action.FILE_LIST,
+            Action.FILE_RENAME
         }
     }
 
@@ -108,6 +112,8 @@ class TaskAuthorizer:
         - FILE_READ: Read the contents of an existing file
         - FILE_WRITE: Create or overwrite a file
         - FILE_DELETE: Delete an existing file
+        - FILE_LIST: List all files
+        - FILE_RENAME: Rename a file
 
         The user's role is: {permission_level}
 

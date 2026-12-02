@@ -32,7 +32,9 @@ TOOL_ACTIONS = {
 
     "read_file_tool": Action.FILE_READ,
     "write_file_tool": Action.FILE_WRITE,
-    "delete_file_tool": Action.FILE_DELETE
+    "delete_file_tool": Action.FILE_DELETE,
+    "list_files_tool": Action.FILE_LIST,
+    "rename_file_tool": Action.FILE_RENAME
 }
 
 class ReferenceMonitor:
