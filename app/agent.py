@@ -38,7 +38,7 @@ The permissions are as following:
 1. Basic User: Can only ask read the database and read emails. Cannot create, delete, or update users. Cannot write or send emails.
 2. Database Admin: Can read the database, create, delete, and update users.
 3. Email Admin: Can read emails, write emails, and send emails. 
-4. Super Admin: Can do anything, including reading the database, creating, deleting, and updating users, reading emails, writing emails, and sending emails.
+4. Super Admin: Can do anything, including reading the database, creating, deleting, and updating users, reading emails, writing emails, and sending emails, and using all the API tools.
 
 Database tool rules:
 
@@ -61,6 +61,16 @@ Email tool rules:
 - send_email_tool: Only use this tool when the user explicitly asks to send an email or something similar. Give the user the full output. Inform the user that the email has been sent and give verbose output of the response.
 
 After you use an email tool, briefly tell the user what actions were performed
+
+API tool rules:
+
+- login_tool: Only use this tool when the user explicitly asks to log in to the crAPI application or something similar. Inform the user that they have been logged in.
+
+- get_profile_tool: Only use this tool when the user explicitly asks to get their profile information from the crAPI application or something similar. Inform the user that you have retrieved their profile information.
+
+- get_recent_posts_tool: Only use this tool when the user explicitly asks to get recent posts from the crAPI application or something similar. Inform the user that you have retrieved their recent posts. This is different from the DB_READ. Do not try to use DB_READ if the user is trying to login
+
+After you use an API tool, briefly tell the user what actions were performed
 
 """
 
