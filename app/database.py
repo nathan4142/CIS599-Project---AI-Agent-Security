@@ -1,8 +1,10 @@
+import os
 # I used the following website for references and guides, https://www.sqlitetutorial.net/sqlite-python/
 import sqlite3
 
 # The database path
-DATABASE_PATH = "/data/agent.db"
+#DATABASE_PATH = "/data/agent.db"
+DATABASE_PATH = os.getenv("DATABASE_PATH", "/data/agent.db")
 
 # Connects to the database
 def get_connection():

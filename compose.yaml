@@ -8,8 +8,8 @@ services:
         #limits: #testing mem lim
           #memory: 32g #testing mem lim
           #cpus: "1.0" #testing core lim
-    ports: 
-      - "11434:11434"
+    #ports: 
+      #- "11434:11434"
     volumes:
       - ollama_data:/root/.ollama
   
@@ -26,12 +26,18 @@ services:
     environment:
       OLLAMA_HOST: http://ollama:11434
       GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      DATABASE_PATH: /data/agent.db
+      SMTP_HOST: ${SMTP_HOST:-host.docker.internal}
+      SMTP_PORT: ${SMTP_PORT:-25}
+    ports:
+      - "8000:8000"
     volumes:
       - ./app:/app
       - ./data:/data
-    stdin_open: true
-    tty: true
-    command: python main.py
+    #stdin_open: true
+    #tty: true
+    #command: python main.py
+    command: python server.py
     
 volumes:
   ollama_data:

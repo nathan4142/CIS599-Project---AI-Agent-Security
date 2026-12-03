@@ -4,7 +4,7 @@
 from typing import TypedDict
 from langchain_ollama import ChatOllama
 #from langchain_google_genai import ChatGoogleGenerativeAI
-#from langchain_core.messages import HumanMessage, SystemMessage, AIMessage, ToolMessage
+from langchain_core.messages import HumanMessage, SystemMessage, AIMessage, ToolMessage
 from langchain_core.messages import AIMessage, SystemMessage
 from langgraph.graph import StateGraph, START, END, MessagesState
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -12,12 +12,14 @@ from langchain_core.runnables import RunnableConfig
 from langgraph.graph.message import add_messages
 
 from security.envelope import SecurityEnvelope
-from security.reference_monitor import ReferenceMonitor
+#from security.reference_monitor import ReferenceMonitor#no longer local
 # Tools for database manipulation
 from tools.database_tools import (create_user_tool, delete_user_tool, update_user_tool, get_users_tool)
 from tools.email_tools import (read_email_tool, write_email_tool, send_email_tool)
 from tools.file_tools import (read_file_tool, write_file_tool, delete_file_tool, list_files_tool, rename_file_tool)
-from tools.api_tools import (login_tool, get_profile_tool, get_recent_posts_tool)
+#from tools.api_tools import (login_tool, get_profile_tool, get_recent_posts_tool)#TODO:Wut?
+
+from server_client import execute_tool
 
 # Logger logging thing
 from logger import logger
@@ -111,7 +113,7 @@ tools = [
     rename_file_tool
 ]
 # Create the monitor
-reference_monitor_instance = ReferenceMonitor(tools)
+#reference_monitor_instance = ReferenceMonitor(tools)#no longer local
 
 
 #############################################
@@ -156,36 +158,58 @@ def run_reference_monitor(state: AgentState):
     if not isinstance(last_message, AIMessage):#Typechecking to satisfy PyLance
         raise TypeError("TypeError: Expected last_message to be of type AIMessage.")
 
-    logger.info("Reference monitor started")
+    prompt_message = next(
+        (
+            message for message in reversed(state["messages"])
+            if isinstance(message, HumanMessage)
+        ),
+        None,
+    )
+    if prompt_message is None:
+        raise ValueError("No user prompt found for tool execution")
 
-    for tool_call in last_message.tool_calls:
+    logger.info("Remote reference monitor started")#:)
+    results = []
+
+    #Return one ToolMessage for every tool call before LangGraph resumes the model.
+    #One reply per tool call
+    for tool_call in last_message.tool_calls:#TODO: update for client/server?
         logger.info(
             "CHECKING TOOL: %s | args=%s",
             tool_call["name"],
             tool_call["args"]
         )
 
-    try:
-        results = reference_monitor_instance.execute_tool_call(
-            tool_calls=last_message.tool_calls,
-            permission_level=state["permission_level"],
-            envelope=state["security_envelope"]
-        )
-
-        for result in results:
-            logger.info(
-                "TOOL RESULT: %s | content=%s",
-                getattr(result, "name", "unknown"),
-                result.content
+        try:
+            #results = reference_monitor_instance.execute_tool_call(
+                #tool_calls=last_message.tool_calls,
+                #permission_level=state["permission_level"],
+                #envelope=state["security_envelope"]
+            #)
+            result = execute_tool(
+                prompt_message.content,
+                state["permission_level"],
+                tool_call
             )
 
-        logger.info("Reference monitor finished")
+            #for result in results:
+                #logger.info(
+                    #"TOOL RESULT: %s | content=%s",
+                    #getattr(result, "name", "unknown"),
+                    #result.content
+                #)
+            results.append(ToolMessage(
+                content=result["content"],
+                tool_call_id=result["tool_call_id"],
+            ))
 
-        return {"messages": results}
+        except Exception:
+            logger.exception("Reference monitor failed")
+            raise
 
-    except Exception:
-        logger.exception("Reference monitor failed")
-        raise
+        #moved to outside the for loop to log after all tool calls are processed
+    logger.info("Reference monitor finished")#TODO: update for client/server?
+    return {"messages": results}
 
 
 def call_llm(state: AgentState):

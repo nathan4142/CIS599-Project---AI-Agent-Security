@@ -1,3 +1,4 @@
+import os
 import smtplib
 from email.message import EmailMessage
 
@@ -34,8 +35,10 @@ def send_email(email_file: str, source_email: str, dest_email: str):
     try:
 
         #HOST_IP = "172.19.0.2"  #This is Nathans
-        HOST_IP = "172.18.0.2" #This was Makaylas
-        with smtplib.SMTP(HOST_IP, 25) as server:
+        #HOST_IP = "172.18.0.2" #This was Makaylas
+        smtp_host = os.getenv("SMTP_HOST", "127.0.0.1")
+        smtp_port = int(os.getenv("SMTP_PORT", "25"))
+        with smtplib.SMTP(smtp_host, smtp_port) as server:
             server.send_message(msg)
         print("sent")
     except Exception as e:
