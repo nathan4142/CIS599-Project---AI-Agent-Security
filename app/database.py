@@ -1,8 +1,22 @@
 # I used the following website for references and guides, https://www.sqlitetutorial.net/sqlite-python/
 import sqlite3
+from pathlib import Path
+
+# Get the project root directory
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Set the database directory
+DATA_DIR = BASE_DIR / "data"
+
+# Create the directory if it does not exist
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 # The database path
-DATABASE_PATH = "/data/agent.db"
+DATABASE_PATH = DATA_DIR / "agent.db"
+
+# Connects to the database
+def get_connection():
+    return sqlite3.connect(str(DATABASE_PATH))
 
 # Connects to the database
 def get_connection():

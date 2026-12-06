@@ -52,6 +52,9 @@ run `docker compose build agent`
 ## Run the Project
 run the LangGraph agent with `docker compose run --rm agent` 
 
+## Run the Website ('pip install -r requirements.txt' for flask)
+in CIS599-Project\app, run `python app.py`
+Open http://127.0.0.1:5000
 
 # Helpful commands
 ## To start/stop all Docker containers
