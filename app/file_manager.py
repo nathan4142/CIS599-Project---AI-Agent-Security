@@ -20,7 +20,7 @@ def get_file_path(filename: str) -> Path:
     return path
 
 # Reads file and returns its contents as a string. If the file does not exist, returns "File not found."
-def read_file(filename: str) -> str:
+def view_file(filename: str) -> str:
     path = get_file_path(filename)
 
     if not path.is_file():

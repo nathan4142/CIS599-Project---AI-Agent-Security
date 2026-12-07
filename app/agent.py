@@ -16,7 +16,7 @@ from security.reference_monitor import ReferenceMonitor
 # Tools for database manipulation
 from tools.database_tools import (create_user_tool, delete_user_tool, update_user_tool, get_users_tool)
 from tools.email_tools import (read_email_tool, write_email_tool, send_email_tool)
-from tools.file_tools import (read_file_tool, write_file_tool, delete_file_tool, list_files_tool, rename_file_tool)
+from tools.file_tools import (view_file_tool, write_file_tool, delete_file_tool, list_files_tool, rename_file_tool)
 from tools.api_tools import (login_tool, get_profile_tool, get_recent_posts_tool)
 
 # Logger logging thing
@@ -39,8 +39,8 @@ The permissions are as following:
 1. Basic User: Can only ask read the database and read emails. Cannot create, delete, or update users. Cannot write or send emails.
 2. Database Admin: Can read the database, create, delete, and update users.
 3. Email Admin: Can read emails, write emails, and send emails. 
-4. File Admin: Can read, write, delete, list, and rename files.
-5. Super Admin: Can do anything, including reading the database, creating, deleting, and updating users, reading emails, writing emails, sending emails, and reading, writing, deleting, listing, and renaming files.
+4. File Admin: Can view, write, delete, list, and rename files.
+5. Super Admin: Can do anything, including reading the database, creating, deleting, and updating users, reading emails, writing emails, sending emails, and viewing, writing, deleting, listing, and renaming files.
 
 Database tool rules:
 
@@ -66,7 +66,7 @@ After you use an email tool, briefly tell the user what actions were performed
 
 File tool rules:
 
-- read_file_tool: Only use this tool when the user explicitly asks to read the contents of a file or something similar. Do not use this tool if a user explicitly asks to read an email, use the read_email_tool instead. Give the user a summary of the file.
+- view_file_tool: Only use this tool when the user explicitly asks to view the contents of a file or something similar. Give the user a summary of the file.
 
 - write_file_tool: Only use this tool when the user explicitly asks to write to a file or something similar. Do not use this tool if the user explicitly asks to write an email, use the write_email_tool instead. Inform the user that the file has been created or overwritten.
 
@@ -104,7 +104,7 @@ tools = [
     write_email_tool,
     send_email_tool,
 
-    read_file_tool,
+    view_file_tool,
     write_file_tool,
     delete_file_tool,
     list_files_tool,

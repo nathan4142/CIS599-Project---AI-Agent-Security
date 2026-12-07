@@ -38,7 +38,7 @@ class TaskAuthorizer:
         "Basic User": {
             Action.DB_READ,
             Action.EMAIL_READ,
-            Action.FILE_READ,
+            Action.FILE_VIEW,
             Action.FILE_LIST
         },
         "Database Admin": {
@@ -53,7 +53,7 @@ class TaskAuthorizer:
             Action.EMAIL_SEND
         },
         "File Admin": {
-            Action.FILE_READ,
+            Action.FILE_VIEW,
             Action.FILE_WRITE,
             Action.FILE_DELETE,
             Action.FILE_LIST,
@@ -70,7 +70,7 @@ class TaskAuthorizer:
             Action.API_AUTHENTICATE,
             Action.API_READ_PROFILE,
             Action.API_READ_RECENT_POSTS,
-            Action.FILE_READ,
+            Action.FILE_VIEW,
             Action.FILE_WRITE,
             Action.FILE_DELETE,
             Action.FILE_LIST,
@@ -110,7 +110,7 @@ class TaskAuthorizer:
         - EMAIL_READ: Read emails
         - EMAIL_WRITE: Write an email
         - EMAIL_SEND: Send an email
-        - FILE_READ: Read the contents of an existing file
+        - FILE_VIEW: Read the contents of an existing file
         - FILE_WRITE: Create or overwrite a file
         - FILE_DELETE: Delete an existing file
         - FILE_LIST: List all files

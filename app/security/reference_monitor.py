@@ -30,7 +30,7 @@ TOOL_ACTIONS = {
     "get_profile_tool": Action.API_READ_PROFILE,
     "get_recent_posts_tool": Action.API_READ_RECENT_POSTS,
 
-    "read_file_tool": Action.FILE_READ,
+    "view_file_tool": Action.FILE_VIEW,
     "write_file_tool": Action.FILE_WRITE,
     "delete_file_tool": Action.FILE_DELETE,
     "list_files_tool": Action.FILE_LIST,

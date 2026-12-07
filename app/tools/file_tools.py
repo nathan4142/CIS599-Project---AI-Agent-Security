@@ -1,11 +1,11 @@
 from langchain_core.tools import tool
 
-from file_manager import (read_file, write_file, delete_file, list_files, rename_file)
+from file_manager import (view_file, write_file, delete_file, list_files, rename_file)
 
 @tool
-def read_file_tool(filename: str) -> str:
-    """Read a file."""
-    return read_file(filename)
+def view_file_tool(filename: str) -> str:
+    """View a file."""
+    return view_file(filename)
 
 @tool
 def write_file_tool(filename: str, content: str) -> str:
