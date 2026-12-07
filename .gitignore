@@ -1,4 +1,14 @@
 __pycache__/
+*.py[cod]
+*.log
+app/__pycache__/agent.cpython-312.pyc
+app/__pycache__/emails.cpython-312.pyc
+app/logs/agent.log
+app/security/__pycache__/actions.cpython-312.pyc
+app/security/__pycache__/authorizer.cpython-312.pyc
+app/security/__pycache__/reference_monitor.cpython-312.pyc
+app/__pycache__/
 *.pyc
 .env
 .venv
+app/logs/
