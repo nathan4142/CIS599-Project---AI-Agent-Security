@@ -16,10 +16,20 @@
 </aside>
 <main>
 <header><button id="menu" aria-label="Toggle sidebar" aria-expanded="false">☰</button><strong>Secure Agent</strong><span class="role" id="role-label">Basic User</span></header>
+<nav class="view-tabs" aria-label="Workspace views">
+  <button id="chat-tab" aria-pressed="true">Chat</button>
+  <button id="logs-tab" aria-pressed="false">Logs</button>
+</nav>
+<section id="logs" hidden aria-label="Agent logs">
+  <div class="logs-heading"><div><h2>Agent logs</h2><small>Task authorization, model activity, tool decisions and errors</small></div><button id="refresh-logs">Refresh</button></div>
+  <div class="log-controls"><select id="log-level" aria-label="Log level"><option value="ALL">All levels</option><option>DEBUG</option><option>INFO</option><option>WARNING</option><option>ERROR</option><option>CRITICAL</option></select><input id="log-search" type="search" placeholder="Search logs…" aria-label="Search logs"><label><input id="auto-refresh" type="checkbox" checked> Live refresh</label><label><input id="auto-scroll" type="checkbox" checked> Auto-scroll</label></div>
+  <small id="log-status" role="status">Waiting for logs…</small>
+  <pre id="log-output" tabindex="0" aria-label="Log entries"></pre>
+</section>
 <section id="chat" aria-label="Conversation" aria-live="polite">
  <div id="welcome" class="welcome"><div class="hero-logo">S</div><h1>How can I help you?</h1><p>Interact with your secure AI agent. Every tool request is checked against your role and task authorization.</p><div class="suggestions"><button data-prompt="Get the user with ID 1."><b>Database</b><span>Retrieve a user by ID</span></button><button data-prompt="List all available files."><b>Files</b><span>View available files</span></button><button data-prompt="What can you help me with?"><b>Capabilities</b><span>Explore the agent</span></button></div></div>
  <div id="messages" class="messages"></div>
 </section>
-<footer><form id="composer"><textarea id="prompt" rows="1" maxlength="12000" placeholder="Message Secure Agent..." aria-label="Message" required></textarea><button id="send" type="submit" aria-label="Send message">↑</button></form><p class="hint">Enter to send · Shift + Enter for a new line · Tool requests are monitored.</p></footer>
+<footer id="chat-footer"><form id="composer"><textarea id="prompt" rows="1" maxlength="12000" placeholder="Message Secure Agent..." aria-label="Message" required></textarea><button id="send" type="submit" aria-label="Send message">↑</button></form><p class="hint">Enter to send · Shift + Enter for a new line · Tool requests are monitored.</p></footer>
 </main>
 </body></html>

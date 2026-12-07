@@ -38,7 +38,8 @@ class TaskAuthorizer:
         "Basic User": {
             Action.DB_READ,
             Action.EMAIL_READ,
-            Action.FILE_READ
+            Action.FILE_READ,
+            Action.FILE_LIST
         },
         "Database Admin": {
             Action.DB_READ,
