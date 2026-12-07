@@ -17,11 +17,12 @@ def main():
         "1": "Basic User",
         "2": "Database Admin",
         "3": "Email Admin",
-        "4": "Super Admin"
+        "4": "File Admin",
+        "5": "Super Admin"
     }
 
-    user_permission = input("Enter user permission level: \n\t(1) Basic User\n\t(2) Database Admin\n\t(3) Email Admin\n\t(4) Super Admin\n")
-    
+    user_permission = input("Enter user permission level: \n\t(1) Basic User\n\t(2) Database Admin\n\t(3) Email Admin\n\t(4) File Admin\n\t(5) Super Admin\n\t")
+
     print("Agent started.")
     print("Type 'exit' or 'quit' to stop.")
     print()

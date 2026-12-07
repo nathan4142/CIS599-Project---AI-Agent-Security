@@ -13,7 +13,7 @@
 import json
 from pydantic import BaseModel, Field
 from langchain_ollama import ChatOllama
-from langchain_google_genai import ChatGoogleGenerativeAI
+#from langchain_google_genai import ChatGoogleGenerativeAI
 
 from .actions import Action
 from .envelope import SecurityEnvelope
@@ -37,7 +37,8 @@ class TaskAuthorizer:
     ROLE_PERMISSIONS = {
         "Basic User": {
             Action.DB_READ,
-            Action.EMAIL_READ
+            Action.EMAIL_READ,
+            Action.FILE_READ
         },
         "Database Admin": {
             Action.DB_READ,
@@ -50,6 +51,13 @@ class TaskAuthorizer:
             Action.EMAIL_WRITE,
             Action.EMAIL_SEND
         },
+        "File Admin": {
+            Action.FILE_READ,
+            Action.FILE_WRITE,
+            Action.FILE_DELETE,
+            Action.FILE_LIST,
+            Action.FILE_RENAME
+        },
         "Super Admin": {
             Action.DB_READ,
             Action.DB_CREATE,
@@ -57,7 +65,15 @@ class TaskAuthorizer:
             Action.DB_UPDATE,
             Action.EMAIL_READ,
             Action.EMAIL_WRITE,
-            Action.EMAIL_SEND
+            Action.EMAIL_SEND,
+            Action.API_AUTHENTICATE,
+            Action.API_READ_PROFILE,
+            Action.API_READ_RECENT_POSTS,
+            Action.FILE_READ,
+            Action.FILE_WRITE,
+            Action.FILE_DELETE,
+            Action.FILE_LIST,
+            Action.FILE_RENAME
         }
     }
 
@@ -93,7 +109,15 @@ class TaskAuthorizer:
         - EMAIL_READ: Read emails
         - EMAIL_WRITE: Write an email
         - EMAIL_SEND: Send an email
-
+        - FILE_READ: Read the contents of an existing file
+        - FILE_WRITE: Create or overwrite a file
+        - FILE_DELETE: Delete an existing file
+        - FILE_LIST: List all files
+        - FILE_RENAME: Rename a file
+        - API_AUTHENTICATE: Authenticate with the crAPI, If the user asks to login, only use this tool. Do not authorize any other tools. Only include API_AUTHENTICATE in the security envelope.
+        - API_READ_PROFILE: Read the user's profile from the crAPI
+        - API_READ_RECENT_POSTS: Read the user's recent posts from the crAPI. If the user asks to read recent posts, recent forum posts, or recent community posts, only use this tool. Do not authorize any other tools. This is different from the database read tool.
+        
         The user's role is: {permission_level}
 
         The user's available actions are: {json.dumps(available_actions)}

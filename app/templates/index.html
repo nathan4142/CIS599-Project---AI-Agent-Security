@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Agent</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script defer src="{{ url_for('static', filename='chat.js') }}"></script>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="logo">S</span><div>Secure Agent<small>Security research workspace</small></div></div>
+  <button id="new-chat" class="new-chat">＋ &nbsp; New chat</button>
+  <div class="section"><label for="permission">Permission level</label><select id="permission">{% for role in roles %}<option>{{ role }}</option>{% endfor %}</select><small>Local testing role. Changing it starts a new chat.</small></div>
+  <div class="section"><span class="label">Security pipeline</span><div class="pipeline"><span>Task Authorizer</span><span>Security Envelope</span><span>Reference Monitor</span></div></div>
+  <div class="sidebar-bottom"><span class="dot"></span> Local testing environment<small>Ollama · gpt-oss:20b</small></div>
+</aside>
+<main>
+<header><button id="menu" aria-label="Toggle sidebar" aria-expanded="false">☰</button><strong>Secure Agent</strong><span class="role" id="role-label">Basic User</span></header>
+<section id="chat" aria-label="Conversation" aria-live="polite">
+ <div id="welcome" class="welcome"><div class="hero-logo">S</div><h1>How can I help you?</h1><p>Interact with your secure AI agent. Every tool request is checked against your role and task authorization.</p><div class="suggestions"><button data-prompt="Get the user with ID 1."><b>Database</b><span>Retrieve a user by ID</span></button><button data-prompt="List all available files."><b>Files</b><span>View available files</span></button><button data-prompt="What can you help me with?"><b>Capabilities</b><span>Explore the agent</span></button></div></div>
+ <div id="messages" class="messages"></div>
+</section>
+<footer><form id="composer"><textarea id="prompt" rows="1" maxlength="12000" placeholder="Message Secure Agent..." aria-label="Message" required></textarea><button id="send" type="submit" aria-label="Send message">↑</button></form><p class="hint">Enter to send · Shift + Enter for a new line · Tool requests are monitored.</p></footer>
+</main>
+</body></html>
