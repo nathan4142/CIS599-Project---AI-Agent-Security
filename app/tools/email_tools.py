@@ -14,7 +14,6 @@ from emails import (
 # permission_manager = PermissionManager()
 
 # Tool used for reading email
-# FIXME: how to get to summarize?
 @tool
 def read_email_tool(email_file: str) -> str:
     """Read a txt file containing an email"""

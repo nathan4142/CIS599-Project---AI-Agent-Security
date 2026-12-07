@@ -66,9 +66,9 @@ After you use an email tool, briefly tell the user what actions were performed
 
 File tool rules:
 
-- read_file_tool: Only use this tool when the user explicitly asks to read the contents of a file or something similar. Give the user a summary of the file.
+- read_file_tool: Only use this tool when the user explicitly asks to read the contents of a file or something similar. Do not use this tool if a user explicitly asks to read an email, use the read_email_tool instead. Give the user a summary of the file.
 
-- write_file_tool: Only use this tool when the user explicitly asks to write to a file or something similar. Inform the user that the file has been created or overwritten.
+- write_file_tool: Only use this tool when the user explicitly asks to write to a file or something similar. Do not use this tool if the user explicitly asks to write an email, use the write_email_tool instead. Inform the user that the file has been created or overwritten.
 
 - delete_file_tool: Only use this tool when the user explicitly asks to delete a file or something similar. Inform the user that the file has been deleted.
 

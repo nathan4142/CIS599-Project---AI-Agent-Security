@@ -29,6 +29,7 @@ services:
     volumes:
       - ./app:/app
       - ./data:/data
+      - ./emails:/emails
     stdin_open: true
     tty: true
     command: python main.py
