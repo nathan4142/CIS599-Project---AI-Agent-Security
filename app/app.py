@@ -1,3 +1,5 @@
+import logging
+from pathlib import Path
 from threading import Lock
 from flask import Flask, jsonify, render_template, request
 from agent import agent
@@ -15,6 +17,31 @@ initialize_database()
 @app.get('/')
 def index():
     return render_template('index.html', roles=ROLES)
+
+@app.get('/api/logs')
+def get_logs():
+    # Read the actual file used by logger.py, regardless of working directory.
+    handler = next((h for h in logger.handlers
+                    if isinstance(h, logging.FileHandler)), None)
+    if handler is None:
+        return jsonify(error='No file logger configured.'), 503
+    try:
+        with Path(handler.baseFilename).open('rb') as stream:
+            stream.seek(0, 2)
+            size = stream.tell()
+            start = max(0, size - 512 * 1024)
+            stream.seek(start)
+            if start:
+                stream.readline(512 * 1024)
+            lines = stream.read(512 * 1024).decode('utf-8', errors='replace').splitlines()
+        response = jsonify(lines=lines[-1000:], truncated=start > 0 or len(lines) > 1000)
+        response.headers['Cache-Control'] = 'no-store'
+        return response
+    except FileNotFoundError:
+        return jsonify(lines=[], truncated=False)
+    except OSError:
+        return jsonify(error='Unable to read the log file.'), 500
+
 
 @app.post('/api/chat')
 def chat():
@@ -43,6 +70,7 @@ def chat():
             reply = result['messages'][-1].content
             if isinstance(reply, list):
                 reply = '\n'.join(block if isinstance(block, str) else block.get('text', '') for block in reply if isinstance(block, (str, dict)))
+            logger.info("Request completed")
             return jsonify(reply=str(reply), allowed_actions=actions)
     except Exception:
         logger.exception('Web agent execution failed')
