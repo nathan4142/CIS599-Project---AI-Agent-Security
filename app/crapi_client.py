@@ -17,7 +17,7 @@ class CrAPIClient:
         data = response.json()
 
         # Adjust this field to match the actual authentication response from the crAPI
-        # FIXME: Placeholder for the actual token field in the response
+        # Placeholder for the actual token field in the response
         self.token = data.get("token")
         if not self.token:
             raise ValueError("Login failed: No authentication token received.")
